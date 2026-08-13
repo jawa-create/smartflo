@@ -1,43 +1,54 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
-import { useSearchParams } from "next/navigation";
+import { useEffect, useRef, useState } from "react";
 
 async function buildPdf(filename: string) {
   const sheet = document.querySelector(".invoice-sheet") as HTMLElement | null;
   if (!sheet) throw new Error("Invoice sheet not found");
 
+  // Wait for layout/fonts so capture isn't blank or half-rendered
+  await new Promise<void>((resolve) => requestAnimationFrame(() => resolve()));
+  await new Promise((r) => setTimeout(r, 120));
+
   const html2canvas = (await import("html2canvas")).default;
   const { jsPDF } = await import("jspdf");
 
-  // Temporarily expand so the full A4 sheet is captured
   const prevMinHeight = sheet.style.minHeight;
+  const prevWidth = sheet.style.width;
   sheet.style.minHeight = "297mm";
+  sheet.style.width = "210mm";
 
-  const canvas = await html2canvas(sheet, {
-    scale: 2,
-    useCORS: true,
-    allowTaint: true,
-    backgroundColor: "#ffffff",
-    logging: false,
-    windowWidth: sheet.scrollWidth,
-    windowHeight: sheet.scrollHeight,
-  });
+  let canvas: HTMLCanvasElement;
+  try {
+    canvas = await html2canvas(sheet, {
+      scale: 2,
+      useCORS: true,
+      backgroundColor: "#ffffff",
+      logging: false,
+      scrollX: 0,
+      scrollY: 0,
+      windowWidth: Math.max(sheet.scrollWidth, 794),
+      windowHeight: Math.max(sheet.scrollHeight, 1123),
+    });
+  } finally {
+    sheet.style.minHeight = prevMinHeight;
+    sheet.style.width = prevWidth;
+  }
 
-  sheet.style.minHeight = prevMinHeight;
+  if (!canvas.width || !canvas.height) {
+    throw new Error("PDF capture failed");
+  }
 
   const pdf = new jsPDF({ orientation: "portrait", unit: "mm", format: "a4" });
   const pageWidth = pdf.internal.pageSize.getWidth();
   const pageHeight = pdf.internal.pageSize.getHeight();
-
   const imgWidth = pageWidth;
   const imgHeight = (canvas.height * imgWidth) / canvas.width;
-  const imgData = canvas.toDataURL("image/jpeg", 0.98);
+  const imgData = canvas.toDataURL("image/jpeg", 0.95);
 
   let heightLeft = imgHeight;
   let position = 0;
-
   pdf.addImage(imgData, "JPEG", 0, position, imgWidth, imgHeight);
   heightLeft -= pageHeight;
 
@@ -55,13 +66,15 @@ async function buildPdf(filename: string) {
 export function PrintActions({
   backHref,
   downloadFilename,
+  autoAction,
 }: {
   backHref: string;
   downloadFilename?: string;
+  autoAction?: "download" | "share" | null;
 }) {
-  const searchParams = useSearchParams();
   const [busy, setBusy] = useState<"download" | "share" | null>(null);
   const [message, setMessage] = useState<string | null>(null);
+  const ranAuto = useRef(false);
   const baseName = (downloadFilename || "invoice").replace(/\.(html|pdf)$/i, "");
 
   async function downloadPdf() {
@@ -73,7 +86,7 @@ export function PrintActions({
       setMessage("PDF downloaded");
     } catch (e) {
       console.error(e);
-      setMessage("Could not create PDF — open in Chrome or Safari and try again");
+      setMessage("Could not create PDF — try Chrome or Safari");
     } finally {
       setBusy(null);
     }
@@ -93,13 +106,12 @@ export function PrintActions({
           title: "Invoice",
           text: "Invoice PDF",
         });
-        setMessage("Opened share sheet");
+        setMessage("Share sheet opened");
         return;
       }
 
-      // Desktop / unsupported: download PDF, user attaches in WhatsApp
       pdf.save(filename);
-      setMessage("PDF downloaded — attach this file in WhatsApp");
+      setMessage("PDF downloaded — attach it in WhatsApp");
     } catch (e) {
       if (e instanceof Error && e.name === "AbortError") {
         setMessage(null);
@@ -113,11 +125,16 @@ export function PrintActions({
   }
 
   useEffect(() => {
-    const action = searchParams.get("action");
-    if (action === "download") void downloadPdf();
-    if (action === "share") void sharePdf();
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- run once when landing with ?action=
-  }, []);
+    if (ranAuto.current) return;
+    if (autoAction !== "download" && autoAction !== "share") return;
+    ranAuto.current = true;
+    const t = window.setTimeout(() => {
+      if (autoAction === "download") void downloadPdf();
+      if (autoAction === "share") void sharePdf();
+    }, 400);
+    return () => window.clearTimeout(t);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [autoAction]);
 
   return (
     <div className="no-print mb-6 space-y-3">
