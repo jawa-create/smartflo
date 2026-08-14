@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { prisma } from "@/lib/prisma";
-import { money } from "@/lib/money";
+import { money, moneyPlain } from "@/lib/money";
 import { fmtDate } from "@/lib/dates";
 import { rupeesInWords } from "@/lib/words";
 import { Badge, Card, PrimaryLink } from "@/components/ui";
@@ -52,8 +52,8 @@ export default async function InvoiceDetailPage({
     lines: inv.lines.map((l) => ({
       name: l.product.name,
       qty: l.freeQty > 0 ? `${l.qty} (${l.freeQty} free)` : String(l.qty),
-      price: money(l.unitPrice),
-      amount: money(l.lineTotal),
+      price: moneyPlain(l.unitPrice),
+      amount: moneyPlain(l.lineTotal),
     })),
     subtotal: money(inv.subtotal),
     discount: money(inv.discount),
