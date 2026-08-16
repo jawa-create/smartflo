@@ -3,6 +3,8 @@
 import { revalidatePath } from "next/cache";
 import { prisma } from "@/lib/prisma";
 import { requireUser } from "@/lib/session";
+import { parseInputDate } from "@/lib/dates";
+import { roundMoney } from "@/lib/money";
 import { normalizeOwnerSource } from "@/lib/product-sources";
 
 export async function saveProduct(formData: FormData) {
@@ -21,9 +23,31 @@ export async function saveProduct(formData: FormData) {
   if (id) {
     await prisma.product.update({ where: { id }, data });
   } else {
-    await prisma.product.create({ data });
+    const openingQty = Number(formData.get("openingQty") ?? 0);
+    if (!Number.isFinite(openingQty) || openingQty < 0) {
+      return { error: "Opening qty is invalid" };
+    }
+    const expiry = parseInputDate(String(formData.get("expiryDate") ?? ""));
+    if (openingQty > 0 && !expiry) {
+      return { error: "Expiry date is required for opening stock" };
+    }
+
+    await prisma.$transaction(async (tx) => {
+      const product = await tx.product.create({ data });
+      if (openingQty > 0 && expiry) {
+        await tx.batch.create({
+          data: {
+            productId: product.id,
+            expiryDate: expiry,
+            qtyOnHand: openingQty,
+            unitCost: roundMoney(Math.max(0, defaultCost)),
+          },
+        });
+      }
+    });
   }
   revalidatePath("/stock");
+  revalidatePath("/");
   return { ok: true };
 }
 
