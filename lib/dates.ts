@@ -116,11 +116,10 @@ export function monthRange(offset = 0) {
   return { from: toInputDate(from), to: toInputDate(to) };
 }
 
+/** Last 7 days including today (today + previous 6 days). */
 export function weekRange() {
   const now = startOfDay();
-  const day = now.getDay() || 7;
-  const from = addDays(now, 1 - day);
-  return { from: toInputDate(from), to: toInputDate(now) };
+  return { from: toInputDate(addDays(now, -6)), to: toInputDate(now) };
 }
 
 export function todayRange() {
