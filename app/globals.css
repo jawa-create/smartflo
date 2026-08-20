@@ -127,13 +127,26 @@ th {
   font-variant-numeric: tabular-nums;
 }
 
-input[type="number"]::-webkit-inner-spin-button,
-input[type="number"]::-webkit-outer-spin-button {
+input[type="number"]:not(.with-spinners)::-webkit-inner-spin-button,
+input[type="number"]:not(.with-spinners)::-webkit-outer-spin-button {
   -webkit-appearance: none;
   margin: 0;
 }
 
-input[type="number"] {
+input[type="number"]:not(.with-spinners) {
   -moz-appearance: textfield;
   appearance: textfield;
+}
+
+input[type="number"].with-spinners {
+  -moz-appearance: number-input;
+  appearance: auto;
+}
+
+input[type="number"].with-spinners::-webkit-inner-spin-button,
+input[type="number"].with-spinners::-webkit-outer-spin-button {
+  -webkit-appearance: auto;
+  opacity: 1;
+  height: 1.5em;
+  margin: 0;
 }
