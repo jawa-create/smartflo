@@ -2,10 +2,32 @@
 
 import { revalidatePath } from "next/cache";
 import { prisma } from "@/lib/prisma";
+import type { Prisma } from "@prisma/client";
 import { requireUser } from "@/lib/session";
 import { parseInputDate } from "@/lib/dates";
 import { roundMoney } from "@/lib/money";
 import { normalizeOwnerSource } from "@/lib/product-sources";
+
+type Tx = Prisma.TransactionClient;
+
+/** Keep batch + sold-line costs in sync with the product owner cost. */
+async function syncProductUnitCost(tx: Tx, productId: string, unitCost: number) {
+  const cost = roundMoney(Math.max(0, unitCost));
+  await tx.batch.updateMany({
+    where: { productId },
+    data: { unitCost: cost },
+  });
+  const lines = await tx.invoiceLine.findMany({
+    where: { productId },
+    select: { id: true },
+  });
+  if (lines.length) {
+    await tx.invoiceLineBatch.updateMany({
+      where: { invoiceLineId: { in: lines.map((l) => l.id) } },
+      data: { unitCost: cost },
+    });
+  }
+}
 
 export async function saveProduct(formData: FormData) {
   await requireUser();
@@ -18,10 +40,24 @@ export async function saveProduct(formData: FormData) {
   const ownerSource = normalizeOwnerSource(String(formData.get("ownerSource") ?? "Company"));
   if (!name) return { error: "Name is required" };
   if (salePrice < 0) return { error: "Sale price is invalid" };
+  if (!Number.isFinite(defaultCost) || defaultCost < 0) {
+    return { error: "Owner cost is invalid" };
+  }
 
-  const data = { name, unit, salePrice, defaultCost, minStock, ownerSource };
+  const data = {
+    name,
+    unit,
+    salePrice: roundMoney(salePrice),
+    defaultCost: roundMoney(defaultCost),
+    minStock,
+    ownerSource,
+  };
   if (id) {
-    await prisma.product.update({ where: { id }, data });
+    await prisma.$transaction(async (tx) => {
+      await tx.product.update({ where: { id }, data });
+      // Always sync — fixes earlier edits that only changed product.defaultCost.
+      await syncProductUnitCost(tx, id, data.defaultCost);
+    });
   } else {
     const openingQty = Number(formData.get("openingQty") ?? 0);
     if (!Number.isFinite(openingQty) || openingQty < 0) {
@@ -40,14 +76,17 @@ export async function saveProduct(formData: FormData) {
             productId: product.id,
             expiryDate: expiry,
             qtyOnHand: openingQty,
-            unitCost: roundMoney(Math.max(0, defaultCost)),
+            unitCost: data.defaultCost,
           },
         });
       }
     });
   }
   revalidatePath("/stock");
+  if (id) revalidatePath(`/stock/${id}`);
   revalidatePath("/");
+  revalidatePath("/reports");
+  revalidatePath("/invoices");
   return { ok: true };
 }
 
