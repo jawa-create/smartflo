@@ -56,7 +56,9 @@ export function StockBrowser({ products }: { products: StockRow[] }) {
                 <div className="text-right">
                   <p className="font-semibold">{p.qty}</p>
                   {p.nearestExpiry ? (
-                    <Badge tone={p.expired ? "bad" : "warn"}>{fmtDate(p.nearestExpiry)}</Badge>
+                    <Badge tone={p.expired ? "bad" : "warn"}>
+                      Exp {fmtDate(p.nearestExpiry)}
+                    </Badge>
                   ) : (
                     <Badge>No stock</Badge>
                   )}
