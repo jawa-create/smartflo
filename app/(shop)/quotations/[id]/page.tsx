@@ -4,6 +4,7 @@ import { Pencil } from "lucide-react";
 import { prisma } from "@/lib/prisma";
 import { fmtDate, fmtDateNumeric } from "@/lib/dates";
 import { rupeesInWords } from "@/lib/words";
+import { formatQuotationNumber, getQuotationNumberDigits } from "@/lib/numbers";
 import { PageHeader } from "@/components/page-header";
 import { Card } from "@/components/ui";
 import { QuotationPdfButtons, type QuotationPdfData } from "@/components/quotation-pdf";
@@ -17,17 +18,22 @@ export default async function QuotationDetailPage({
   params: Promise<{ id: string }>;
 }) {
   const { id } = await params;
-  const q = await prisma.quotation.findUnique({
-    where: { id },
-    include: { lines: true },
-  });
+  const [q, digits] = await Promise.all([
+    prisma.quotation.findUnique({
+      where: { id },
+      include: { lines: true },
+    }),
+    getQuotationNumberDigits(),
+  ]);
   if (!q) return notFound();
+
+  const numberLabel = formatQuotationNumber(q.number, digits);
 
   const fmt = (n: number) =>
     n.toLocaleString("en-PK", { minimumFractionDigits: 0, maximumFractionDigits: 0 });
 
   const pdfData: QuotationPdfData = {
-    number: String(q.number).padStart(4, "0"),
+    number: numberLabel,
     date: fmtDateNumeric(q.date),
     customerName: q.customerName,
     lines: q.lines.map((l) => ({
@@ -48,7 +54,7 @@ export default async function QuotationDetailPage({
   return (
     <div>
       <PageHeader
-        title={`#${String(q.number).padStart(4, "0")}`}
+        title={`#${numberLabel}`}
         subtitle={fmtDate(q.date)}
         action={
           <Link
@@ -66,7 +72,7 @@ export default async function QuotationDetailPage({
         </p>
         <p className="mt-1 text-2xl font-bold text-emerald-950">{q.customerName}</p>
         <p className="mt-1 text-base text-emerald-900/70">
-          Invoice #{String(q.number).padStart(4, "0")} · {fmtDate(q.date)}
+          Invoice #{numberLabel} · {fmtDate(q.date)}
         </p>
       </Card>
 

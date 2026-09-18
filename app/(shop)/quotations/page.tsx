@@ -2,16 +2,20 @@ import Link from "next/link";
 import { Plus } from "lucide-react";
 import { prisma } from "@/lib/prisma";
 import { fmtDate } from "@/lib/dates";
+import { formatQuotationNumber, getQuotationNumberDigits } from "@/lib/numbers";
 import { PageHeader } from "@/components/page-header";
 import { Empty } from "@/components/ui";
 
 export const dynamic = "force-dynamic";
 
 export default async function QuotationsPage() {
-  const quotations = await prisma.quotation.findMany({
-    orderBy: { createdAt: "desc" },
-    take: 5,
-  });
+  const [quotations, digits] = await Promise.all([
+    prisma.quotation.findMany({
+      orderBy: { createdAt: "desc" },
+      take: 5,
+    }),
+    getQuotationNumberDigits(),
+  ]);
 
   const fmt = (n: number) =>
     n.toLocaleString("en-PK", { minimumFractionDigits: 0, maximumFractionDigits: 0 });
@@ -47,7 +51,7 @@ export default async function QuotationsPage() {
                 <div>
                   <p className="font-semibold text-emerald-950">{q.customerName}</p>
                   <p className="mt-0.5 text-xs text-emerald-900/60">
-                    #{String(q.number).padStart(4, "0")} · {fmtDate(q.date)}
+                    #{formatQuotationNumber(q.number, digits)} · {fmtDate(q.date)}
                   </p>
                 </div>
                 <div className="text-right">
