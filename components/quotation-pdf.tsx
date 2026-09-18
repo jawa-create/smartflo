@@ -279,11 +279,11 @@ function drawQuotationPdf(data: QuotationPdfData) {
   doc.setFillColor(...C.blue);
   doc.roundedRect(boxX, boxY, boxW, boxH, 1.2, 1.2, "F");
   doc.setFont("helvetica", "bold");
-  doc.setFontSize(11);
   doc.setTextColor(...C.white);
-  const labelY = boxY + boxH * 0.68;
+  const labelY = boxY + boxH * 0.7;
+  doc.setFontSize(13);
   doc.text("Total", boxX + 4, labelY);
-  doc.setFontSize(15);
+  doc.setFontSize(16);
   fitRight(doc, data.total, right - 3, labelY, 40);
 
   // Signature centered in the empty space between totals and bottom bars

@@ -2,7 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Pencil } from "lucide-react";
 import { prisma } from "@/lib/prisma";
-import { fmtDate } from "@/lib/dates";
+import { fmtDate, fmtDateNumeric } from "@/lib/dates";
 import { rupeesInWords } from "@/lib/words";
 import { PageHeader } from "@/components/page-header";
 import { Card } from "@/components/ui";
@@ -28,7 +28,7 @@ export default async function QuotationDetailPage({
 
   const pdfData: QuotationPdfData = {
     number: String(q.number).padStart(4, "0"),
-    date: fmtDate(q.date),
+    date: fmtDateNumeric(q.date),
     customerName: q.customerName,
     lines: q.lines.map((l) => ({
       name: l.name,
