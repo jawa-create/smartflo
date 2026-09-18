@@ -174,11 +174,11 @@ export function QuotationForm({
               className={`rounded-xl p-3 ring-1 ${
                 line.complimentary
                   ? "bg-amber-50/80 ring-amber-200"
-                  : "bg-slate-50 ring-slate-200"
+                  : "bg-emerald-50/60 ring-emerald-900/10"
               }`}
             >
               <div className="mb-2 flex items-center justify-between">
-                <span className="text-xs font-semibold text-slate-500">#{idx + 1}</span>
+                <span className="text-xs font-semibold text-emerald-900/50">#{idx + 1}</span>
                 <button
                   type="button"
                   onClick={() => removeLine(line.key)}
@@ -195,7 +195,7 @@ export function QuotationForm({
               />
               <div className="grid grid-cols-3 gap-2">
                 <div>
-                  <label className="text-xs text-slate-500">Price</label>
+                  <label className="text-xs text-emerald-900/50">Price</label>
                   <input
                     type="number"
                     min={0}
@@ -208,7 +208,7 @@ export function QuotationForm({
                   />
                 </div>
                 <div>
-                  <label className="text-xs text-slate-500">Qty</label>
+                  <label className="text-xs text-emerald-900/50">Qty</label>
                   <input
                     type="number"
                     min={0}
@@ -221,8 +221,8 @@ export function QuotationForm({
                   />
                 </div>
                 <div>
-                  <label className="text-xs text-slate-500">Amount</label>
-                  <div className="flex h-[50px] items-center rounded-xl border border-emerald-900/15 bg-slate-100 px-3 text-base font-medium text-emerald-950">
+                  <label className="text-xs text-emerald-900/50">Amount</label>
+                  <div className="flex h-[50px] items-center rounded-xl border border-emerald-900/15 bg-emerald-50/80 px-3 text-base font-medium text-emerald-950">
                     {line.complimentary ? "Free" : fmt(line.qty * line.unitPrice)}
                   </div>
                 </div>
@@ -252,7 +252,7 @@ export function QuotationForm({
       <Card>
         <div className="space-y-3">
           <div className="flex items-center justify-between text-sm">
-            <span className="text-slate-600">Subtotal (paid items)</span>
+            <span className="text-emerald-900/70">Subtotal (paid items)</span>
             <span className="font-semibold">{fmt(subtotal)}</span>
           </div>
           <div className="grid grid-cols-2 gap-3">
