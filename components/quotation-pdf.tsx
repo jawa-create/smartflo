@@ -104,8 +104,8 @@ function drawQuotationPdf(data: QuotationPdfData) {
   const thH = dense ? 7.5 : 8.5;
 
   const bottomReserve = 12;
-  // Extra room so thank-you / totals never collide with table or signature
-  const summaryReserve = dense ? 52 : 56;
+  // Room for gap + thank-you/totals + signature in lower empty area
+  const summaryReserve = dense ? 68 : 74;
   const contentBottom = pageH - bottomReserve - 2;
 
   const headerH = 48;
@@ -210,11 +210,11 @@ function drawQuotationPdf(data: QuotationPdfData) {
   });
 
   // Clear gap after table before thank-you / totals
-  y += 12;
+  y += 22;
   if (y + summaryReserve > contentBottom) {
     drawBottomBars(doc, pageW, pageH);
     doc.addPage();
-    y = 20;
+    y = 24;
   }
 
   const blockTop = y;
@@ -248,32 +248,32 @@ function drawQuotationPdf(data: QuotationPdfData) {
 
   // Right totals — compact width so label & amount sit closer
   let rightY = blockTop;
-  const totW = 58;
+  const totW = 62;
   const totL = right - totW;
 
   doc.setFont("helvetica", "bold");
   doc.setFontSize(10);
   doc.setTextColor(...C.navy);
   doc.text("Subtotal", totL, rightY);
-  fitRight(doc, data.subtotal, right, rightY, 34);
+  fitRight(doc, data.subtotal, right, rightY, 36);
   rightY += 6;
 
   if (data.discount && data.discount !== "0") {
     doc.text("Discount", totL, rightY);
-    fitRight(doc, data.discount, right, rightY, 34);
+    fitRight(doc, data.discount, right, rightY, 36);
     rightY += 6;
   }
 
   if (data.delivery && data.delivery !== "0") {
     doc.text("Delivery", totL, rightY);
-    fitRight(doc, data.delivery, right, rightY, 34);
+    fitRight(doc, data.delivery, right, rightY, 36);
     rightY += 6;
   }
 
   rightY += 3;
-  // Total bar — blue accent, compact, label & amount close
-  const boxH = 11;
-  const boxW = totW + 4;
+  // Total bar — larger amount
+  const boxH = 14;
+  const boxW = totW + 6;
   const boxX = right - boxW;
   const boxY = rightY - 2;
   doc.setFillColor(...C.blue);
@@ -283,18 +283,23 @@ function drawQuotationPdf(data: QuotationPdfData) {
   doc.setTextColor(...C.white);
   const labelY = boxY + boxH * 0.68;
   doc.text("Total", boxX + 4, labelY);
-  fitRight(doc, data.total, right - 3, labelY, 34);
-  rightY = boxY + boxH + 16; // space above signature
+  doc.setFontSize(15);
+  fitRight(doc, data.total, right - 3, labelY, 40);
+
+  // Signature centered in the empty space between totals and bottom bars
+  const totalsEnd = boxY + boxH;
+  const footerTop = pageH - bottomReserve - 2;
+  const sigW = 54;
+  const sigX = right - sigW;
+  const sigLineY = totalsEnd + Math.max(22, (footerTop - totalsEnd) * 0.45);
 
   doc.setDrawColor(...C.navy);
   doc.setLineWidth(0.5);
-  const sigW = 54;
-  const sigX = right - sigW;
-  doc.line(sigX, rightY, right, rightY);
+  doc.line(sigX, sigLineY, right, sigLineY);
   doc.setFont("helvetica", "normal");
   doc.setFontSize(8);
   doc.setTextColor(...C.muted);
-  doc.text("Authorized signature", sigX + sigW / 2, rightY + 4.5, { align: "center" });
+  doc.text("Authorized signature", sigX + sigW / 2, sigLineY + 4.5, { align: "center" });
 
   drawBottomBars(doc, pageW, pageH);
   return doc;
