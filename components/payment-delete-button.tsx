@@ -1,6 +1,7 @@
 "use client";
 
 import { useTransition } from "react";
+import { useRouter } from "next/navigation";
 import { Trash2 } from "lucide-react";
 import { deletePayment } from "@/actions/payments";
 
@@ -11,6 +12,7 @@ export function PaymentDeleteButton({
   paymentId: string;
   amountLabel: string;
 }) {
+  const router = useRouter();
   const [pending, startTransition] = useTransition();
 
   function handleDelete() {
@@ -23,7 +25,11 @@ export function PaymentDeleteButton({
     }
     startTransition(async () => {
       const res = await deletePayment(paymentId);
-      if (res?.error) alert(res.error);
+      if (res?.error) {
+        alert(res.error);
+        return;
+      }
+      router.refresh();
     });
   }
 
