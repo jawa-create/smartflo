@@ -72,10 +72,10 @@ export default async function ExpensesPage({
           {expenses.map((e) => (
             <li
               key={e.id}
-              className="flex items-start justify-between rounded-2xl bg-white p-4 shadow-sm ring-1 ring-emerald-900/5"
+              className="flex items-start justify-between gap-3 rounded-2xl bg-white p-4 shadow-sm ring-1 ring-emerald-900/5"
             >
-              <div>
-                <p className="font-semibold">
+              <Link href={`/expenses/new?id=${e.id}`} className="min-w-0 flex-1">
+                <p className="font-semibold text-emerald-950">
                   {labelCategory(e.category)}{" "}
                   <span className="text-xs font-medium uppercase text-emerald-900/50">{e.type}</span>
                 </p>
@@ -83,8 +83,9 @@ export default async function ExpensesPage({
                   {fmtDate(e.date)}
                   {e.notes ? ` · ${e.notes}` : ""}
                 </p>
-              </div>
-              <div className="text-right">
+                <p className="mt-1 text-xs font-medium text-teal-800">Tap to add more</p>
+              </Link>
+              <div className="shrink-0 text-right">
                 <p className="font-bold">{money(roundMoney(e.amount))}</p>
                 <DeleteExpenseButton id={e.id} />
               </div>
