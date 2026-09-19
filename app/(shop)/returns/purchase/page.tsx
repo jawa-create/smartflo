@@ -2,6 +2,8 @@ import { notFound } from "next/navigation";
 import { prisma } from "@/lib/prisma";
 import { PageHeader } from "@/components/page-header";
 import { PurchaseReturnForm } from "@/components/purchase-return-form";
+import { purchaseSupplierLabel } from "@/lib/purchases";
+import { fmtDate } from "@/lib/dates";
 
 export const dynamic = "force-dynamic";
 
@@ -20,12 +22,13 @@ export default async function PurchaseReturnPage({
     },
   });
   if (!purchase) notFound();
+  const supplierLabel = purchaseSupplierLabel(purchase.supplier?.name);
 
   return (
     <div>
       <PageHeader
         title={`Return · Purchase #${purchase.number}`}
-        subtitle={purchase.supplier.name}
+        subtitle={supplierLabel ?? fmtDate(purchase.date)}
       />
       <PurchaseReturnForm
         purchaseId={purchase.id}

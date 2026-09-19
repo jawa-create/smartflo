@@ -4,6 +4,7 @@ import { money } from "@/lib/money";
 import { fmtDate } from "@/lib/dates";
 import { Card, PrimaryLink } from "@/components/ui";
 import { PageHeader } from "@/components/page-header";
+import { purchaseSupplierLabel } from "@/lib/purchases";
 
 export const dynamic = "force-dynamic";
 
@@ -19,10 +20,14 @@ export default async function PurchaseDetailPage({
   });
   if (!purchase) notFound();
   const total = purchase.lines.reduce((s, l) => s + l.qty * l.unitCost, 0);
+  const supplierLabel = purchaseSupplierLabel(purchase.supplier?.name);
 
   return (
     <div className="space-y-3">
-      <PageHeader title={`Purchase #${purchase.number}`} subtitle={purchase.supplier.name} />
+      <PageHeader
+        title={`Purchase #${purchase.number}`}
+        subtitle={supplierLabel ?? fmtDate(purchase.date)}
+      />
       <Card>
         <p className="text-sm text-emerald-900/60">{fmtDate(purchase.date)}</p>
         <ul className="mt-3 space-y-2 text-sm">
