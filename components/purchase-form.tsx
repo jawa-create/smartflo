@@ -4,7 +4,6 @@ import { useEffect, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { createPurchase } from "@/actions/purchases";
 import { ErrorText, Label, PrimaryButton, fieldClass } from "@/components/ui";
-import { toInputDate } from "@/lib/dates";
 
 type Product = { id: string; name: string; defaultCost: number; salePrice: number; unit: string };
 type Line = {
@@ -54,7 +53,7 @@ export function PurchaseForm() {
         qty: 1,
         unitCost: p.defaultCost,
         salePrice: p.salePrice,
-        expiryDate: toInputDate(new Date(Date.now() + 1000 * 60 * 60 * 24 * 365)),
+        expiryDate: "",
       },
     ]);
     setPq("");
@@ -62,6 +61,10 @@ export function PurchaseForm() {
 
   function save() {
     start(async () => {
+      if (lines.some((l) => !l.expiryDate.trim())) {
+        setError("Enter expiry date on every line");
+        return;
+      }
       const res = await createPurchase({
         lines: lines.map((l) => ({
           productId: l.product.id,
@@ -156,10 +159,11 @@ export function PurchaseForm() {
               />
             </div>
             <div>
-              <Label>Expiry</Label>
+              <Label>Expiry (required)</Label>
               <input
                 className={fieldClass}
                 type="date"
+                required
                 value={l.expiryDate}
                 onChange={(e) => {
                   const n = [...lines];
