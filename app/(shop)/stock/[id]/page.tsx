@@ -2,7 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { prisma } from "@/lib/prisma";
 import { getSession } from "@/lib/session";
-import { money, moneyClass } from "@/lib/money";
+import { money, moneyClass, round2 } from "@/lib/money";
 import { fmtDate, startOfDay, toInputDate } from "@/lib/dates";
 import { Badge, Card, PrimaryLink } from "@/components/ui";
 import { PageHeader } from "@/components/page-header";
@@ -33,6 +33,8 @@ export default async function ProductDetailPage({
         qty: true,
         freeQty: true,
         lineTotal: true,
+        unitPrice: true,
+        returnLines: { select: { qty: true } },
         invoice: {
           select: {
             id: true,
@@ -51,7 +53,14 @@ export default async function ProductDetailPage({
   const existingSources = (
     await prisma.product.findMany({ distinct: ["ownerSource"], select: { ownerSource: true } })
   ).map((p) => p.ownerSource);
-  const soldQty = sales.reduce((s, l) => s + l.qty, 0);
+  const salesNet = sales
+    .map((line) => {
+      const returned = line.returnLines.reduce((s, r) => s + r.qty, 0);
+      const netQty = round2(line.qty - returned);
+      return { ...line, returned, netQty };
+    })
+    .filter((l) => l.netQty > 0.0001);
+  const soldQty = salesNet.reduce((s, l) => s + l.netQty, 0);
 
   return (
     <div className="space-y-4">
@@ -89,18 +98,19 @@ export default async function ProductDetailPage({
       <Card>
         <div className="mb-2 flex items-baseline justify-between gap-2">
           <h2 className="font-semibold">Sold to</h2>
-          {sales.length > 0 ? (
+          {salesNet.length > 0 ? (
             <p className="text-xs text-emerald-900/55">
-              Last {sales.length} · {soldQty} pcs
+              Last {salesNet.length} · {soldQty} pcs
             </p>
           ) : null}
         </div>
-        {sales.length === 0 ? (
+        {salesNet.length === 0 ? (
           <p className="text-sm text-emerald-900/60">No sales yet.</p>
         ) : (
           <ul className="space-y-2 text-sm">
-            {sales.map((line) => {
+            {salesNet.map((line) => {
               const free = line.freeQty > 0 ? ` +${line.freeQty} free` : "";
+              const amount = round2(line.netQty * line.unitPrice);
               return (
                 <li key={line.id}>
                   <Link
@@ -113,12 +123,13 @@ export default async function ProductDetailPage({
                       </p>
                       <p className="mt-0.5 text-xs text-emerald-900/60">
                         {fmtDate(line.invoice.date)} · #
-                        {formatInvoiceNumber(line.invoice.number, digits)} · qty {line.qty}
+                        {formatInvoiceNumber(line.invoice.number, digits)} · qty {line.netQty}
                         {free}
+                        {line.returned > 0 ? ` · returned ${line.returned}` : ""}
                       </p>
                     </div>
                     <span className={`shrink-0 font-semibold ${moneyClass}`}>
-                      {money(line.lineTotal)}
+                      {money(amount)}
                     </span>
                   </Link>
                 </li>
