@@ -10,13 +10,11 @@ export async function adjustStock(formData: FormData) {
   const batchId = String(formData.get("batchId") ?? "");
   const qtyRaw = String(formData.get("qtyDelta") ?? "").trim();
   const qtyDelta = qtyRaw === "" ? 0 : Number(qtyRaw);
-  const reason = String(formData.get("reason") ?? "").trim();
   const expiryRaw = String(formData.get("expiryDate") ?? "").trim();
   const expiry = expiryRaw ? parseInputDate(expiryRaw) : null;
 
   if (!batchId) return { error: "Batch is required" };
   if (!Number.isFinite(qtyDelta)) return { error: "Quantity change is invalid" };
-  if (!reason) return { error: "Write a reason (damage, count, expiry, etc.)" };
 
   const batch = await prisma.batch.findUnique({ where: { id: batchId } });
   if (!batch) return { error: "Batch not found" };
@@ -30,7 +28,11 @@ export async function adjustStock(formData: FormData) {
     return { error: "Would make stock negative" };
   }
 
-  const note = expiryChanged ? `${reason} · expiry → ${expiryRaw}` : reason;
+  const note = expiryChanged
+    ? qtyDelta
+      ? `Stock adjust · expiry → ${expiryRaw}`
+      : `Expiry → ${expiryRaw}`
+    : "Stock adjust";
 
   await prisma.$transaction([
     prisma.batch.update({
