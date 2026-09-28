@@ -7,6 +7,7 @@ import { fmtDate, startOfDay, toInputDate } from "@/lib/dates";
 import { Badge, Card, PrimaryLink } from "@/components/ui";
 import { PageHeader } from "@/components/page-header";
 import { ProductForm } from "@/components/product-form";
+import { ProductDeleteButton } from "@/components/product-delete-button";
 import { AdjustForm } from "@/components/adjust-form";
 import { formatInvoiceNumber, getInvoiceNumberDigits } from "@/lib/numbers";
 
@@ -142,6 +143,7 @@ export default async function ProductDetailPage({
       <Card>
         <p className="mb-2 font-semibold">Edit product</p>
         <ProductForm product={product} existingSources={existingSources} />
+        <ProductDeleteButton id={product.id} name={product.name} />
       </Card>
     </div>
   );
