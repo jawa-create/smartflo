@@ -29,7 +29,7 @@ export function PurchaseReturnForm({
         setError(res.error);
         return;
       }
-      router.push(`/purchases/${purchaseId}`);
+      router.replace(`/purchases/${purchaseId}`);
     });
   }
 

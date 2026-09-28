@@ -23,7 +23,7 @@ export function SupplierForm({
             setError(res.error);
             return;
           }
-          router.push("/suppliers");
+          router.replace("/suppliers");
         });
       }}
     >

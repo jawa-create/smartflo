@@ -63,7 +63,7 @@ export function ExpenseForm({
           setError(res.error);
           return;
         }
-        router.push("/expenses");
+        router.replace("/expenses");
       });
       return;
     }
@@ -82,7 +82,7 @@ export function ExpenseForm({
         setError(res.error);
         return;
       }
-      router.push("/expenses");
+      router.replace("/expenses");
     });
   }
 

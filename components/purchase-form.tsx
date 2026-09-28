@@ -78,7 +78,7 @@ export function PurchaseForm() {
         setError(res.error);
         return;
       }
-      router.push("/purchases");
+      router.replace("/purchases");
     });
   }
 

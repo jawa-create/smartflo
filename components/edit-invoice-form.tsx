@@ -206,7 +206,7 @@ export function EditInvoiceForm({
         setError(res.error);
         return;
       }
-      router.push(`/invoices/${invoiceId}`);
+      router.replace(`/invoices/${invoiceId}`);
       router.refresh();
     });
   }
@@ -497,7 +497,7 @@ export function EditInvoiceForm({
         <PrimaryButton type="button" disabled={pending} onClick={save}>
           {pending ? "Saving…" : "Save changes"}
         </PrimaryButton>
-        <SecondaryButton type="button" onClick={() => router.push(`/invoices/${invoiceId}`)}>
+        <SecondaryButton type="button" onClick={() => router.replace(`/invoices/${invoiceId}`)}>
           Cancel
         </SecondaryButton>
       </div>

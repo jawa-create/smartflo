@@ -37,7 +37,7 @@ export function CustomerForm({
             setError(res.error);
             return;
           }
-          router.push("/customers");
+          router.replace("/customers");
         });
       }}
     >
