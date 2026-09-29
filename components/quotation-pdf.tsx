@@ -1,8 +1,9 @@
 "use client";
 
 import { useState } from "react";
-import { Download, Share2 } from "lucide-react";
+import { Download, Eye, Share2 } from "lucide-react";
 import { jsPDF } from "jspdf";
+import { openPdfViewer } from "@/components/pdf-viewer";
 
 export type QuotationPdfData = {
   number: string;
@@ -306,11 +307,11 @@ function drawQuotationPdf(data: QuotationPdfData) {
 }
 
 export function QuotationPdfButtons({ data }: { data: QuotationPdfData }) {
-  const [busy, setBusy] = useState(false);
+  const [busy, setBusy] = useState<"download" | "share" | "view" | null>(null);
   const defaultName = sanitizeFilename(data.customerName);
 
   async function handleDownload() {
-    setBusy(true);
+    setBusy("download");
     try {
       const doc = drawQuotationPdf(data);
       const raw = window.prompt("File name for this PDF", defaultName);
@@ -319,12 +320,12 @@ export function QuotationPdfButtons({ data }: { data: QuotationPdfData }) {
       if (!name.toLowerCase().endsWith(".pdf")) name += ".pdf";
       doc.save(name);
     } finally {
-      setBusy(false);
+      setBusy(null);
     }
   }
 
   async function handleShare() {
-    setBusy(true);
+    setBusy("share");
     try {
       const doc = drawQuotationPdf(data);
       const blob = doc.output("blob");
@@ -340,27 +341,45 @@ export function QuotationPdfButtons({ data }: { data: QuotationPdfData }) {
         URL.revokeObjectURL(url);
       }
     } finally {
-      setBusy(false);
+      setBusy(null);
+    }
+  }
+
+  async function handleView() {
+    setBusy("view");
+    try {
+      await openPdfViewer(drawQuotationPdf(data), `Quotation ${data.number}`);
+    } catch (e) {
+      console.error(e);
+      setBusy(null);
     }
   }
 
   return (
-    <div className="grid grid-cols-2 gap-3">
+    <div className="grid grid-cols-3 gap-2">
       <button
         type="button"
-        disabled={busy}
-        onClick={handleDownload}
-        className="flex items-center justify-center gap-2 rounded-xl bg-teal-700 px-4 py-3 text-sm font-semibold text-white disabled:opacity-50"
+        disabled={!!busy}
+        onClick={handleView}
+        className="flex items-center justify-center gap-2 rounded-xl bg-white px-3 py-3 text-sm font-semibold text-teal-900 ring-1 ring-emerald-900/10 disabled:opacity-50"
       >
-        <Download size={16} /> Download PDF
+        <Eye size={16} /> {busy === "view" ? "…" : "View"}
       </button>
       <button
         type="button"
-        disabled={busy}
-        onClick={handleShare}
-        className="flex items-center justify-center gap-2 rounded-xl bg-emerald-50 px-4 py-3 text-sm font-semibold text-teal-900 ring-1 ring-emerald-900/10 disabled:opacity-50"
+        disabled={!!busy}
+        onClick={handleDownload}
+        className="flex items-center justify-center gap-2 rounded-xl bg-teal-700 px-3 py-3 text-sm font-semibold text-white disabled:opacity-50"
       >
-        <Share2 size={16} /> Share
+        <Download size={16} /> {busy === "download" ? "…" : "Download"}
+      </button>
+      <button
+        type="button"
+        disabled={!!busy}
+        onClick={handleShare}
+        className="flex items-center justify-center gap-2 rounded-xl bg-emerald-50 px-3 py-3 text-sm font-semibold text-teal-900 ring-1 ring-emerald-900/10 disabled:opacity-50"
+      >
+        <Share2 size={16} /> {busy === "share" ? "…" : "Share"}
       </button>
     </div>
   );
