@@ -351,6 +351,7 @@ export function QuotationPdfButtons({ data }: { data: QuotationPdfData }) {
       await openPdfViewer(drawQuotationPdf(data), `Quotation ${data.number}`);
     } catch (e) {
       console.error(e);
+    } finally {
       setBusy(null);
     }
   }
