@@ -49,7 +49,7 @@ export function StockBrowser({ products }: { products: StockRow[] }) {
                 <div>
                   <p className={`font-semibold ${p.active ? "" : "text-[var(--muted)]"}`}>{p.name}</p>
                   <p className="text-sm text-[var(--muted)]">
-                    {money(p.salePrice)} / {p.unit}
+                    {money(p.salePrice)}
                     {p.ownerSource && p.ownerSource !== "Company" ? ` · ${p.ownerSource}` : ""}
                   </p>
                 </div>
