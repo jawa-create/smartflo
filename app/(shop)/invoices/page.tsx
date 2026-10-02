@@ -38,6 +38,8 @@ export default async function InvoicesPage({
     where.status = "cod";
   } else if (payFilter === "paid") {
     where.status = "paid";
+  } else if (payFilter === "returned") {
+    where.status = "returned";
   }
 
   const digits = await getInvoiceNumberDigits();

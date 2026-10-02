@@ -25,6 +25,7 @@ const PAY_OPTIONS = [
   { value: "credit", label: "Credit" },
   { value: "cod", label: "COD" },
   { value: "paid", label: "Paid" },
+  { value: "returned", label: "Returned" },
 ] as const;
 
 export function InvoiceBrowser({
@@ -213,7 +214,7 @@ export function InvoiceBrowser({
                   <p className="font-semibold">{money(inv.total)}</p>
                   <Badge
                     tone={
-                      inv.status === "paid"
+                      inv.status === "paid" || inv.status === "returned"
                         ? "good"
                         : inv.status === "partial" || inv.status === "cod"
                           ? "warn"
