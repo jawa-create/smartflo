@@ -19,7 +19,7 @@ export default function NewShipmentLogPage() {
           type: "non_cod",
           codAmount: 0,
           shippingCost: 0,
-          deliveryStatus: "booked",
+          deliveryStatus: "in_transit",
         }}
       />
     </div>
