@@ -47,6 +47,9 @@ export default async function ShipmentLogDetailPage({
                 Webtrack: <span className="font-semibold">{log.webtrackCode || "—"}</span>
               </p>
             ) : null}
+            <p className="mt-1 text-sm text-emerald-900/70">
+              Destination: <span className="font-semibold">{log.destination || "—"}</span>
+            </p>
           </div>
           <Badge tone={statusTone(log.deliveryStatus)}>
             {labelLogDeliveryStatus(log.deliveryStatus)}
