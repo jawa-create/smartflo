@@ -75,13 +75,13 @@ async function findDuplicate(
   });
   if (!rows.length) return null;
   // Same CN + same courier (and same webtrack for Daewoo) counts as duplicate
-  const hit =
+  return (
     rows.find((r) => {
       if (r.courier !== courier) return false;
-      if (courier === "Daewoo") return r.webtrackCode === webtrackCode || !webtrackCode;
+      if (courier === "Daewoo") return (r.webtrackCode || "") === webtrackCode;
       return true;
-    }) ?? rows[0];
-  return hit;
+    }) ?? null
+  );
 }
 
 export async function createShipmentLog(input: ShipmentLogInput) {
