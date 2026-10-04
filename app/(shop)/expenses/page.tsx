@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { prisma } from "@/lib/prisma";
+import { expensesInRange } from "@/lib/expense-range";
+import { isShipmentCategory, monthKey } from "@/lib/report-periods";
 import { money, roundMoney, sumAmounts } from "@/lib/money";
 import { fmtDate, monthRange } from "@/lib/dates";
 import { labelCategory } from "@/lib/expenses";
@@ -21,13 +22,15 @@ export default async function ExpensesPage({
   const from = sp.from ?? range.from;
   const to = sp.to ?? range.to;
   const type = sp.type === "office" || sp.type === "household" ? sp.type : undefined;
-  const expenses = await prisma.expense.findMany({
-    where: {
-      date: { gte: startOfDay(new Date(from)), lte: endOfDay(new Date(to)) },
-      ...(type ? { type } : {}),
-    },
-    orderBy: { date: "desc" },
-  });
+  const allExpenses = await expensesInRange(startOfDay(new Date(from)), endOfDay(new Date(to)));
+  const expenses = allExpenses.filter(e=>!type || e.type===type);
+  const display = new Map<string, typeof expenses[number]>();
+  for(const e of expenses) {
+    const shipment=e.type==="office" && isShipmentCategory(e.category);
+    const key=shipment?`month:${monthKey(e.date)}`:e.id;
+    const existing=display.get(key);
+    display.set(key,existing?{...existing,amount:sumAmounts([existing.amount,e.amount])}:{...e,id:key,category:shipment?"Shipments":e.category});
+  }
   const office = sumAmounts(expenses.filter((e) => e.type === "office").map((e) => e.amount));
   const household = sumAmounts(expenses.filter((e) => e.type === "household").map((e) => e.amount));
   const total = sumAmounts(expenses.map((e) => e.amount));
@@ -69,25 +72,25 @@ export default async function ExpensesPage({
         <Empty title="No expenses in this range" />
       ) : (
         <ul className="space-y-2">
-          {expenses.map((e) => (
+          {[...display.values()].map((e) => (
             <li
               key={e.id}
               className="flex items-start justify-between gap-3 rounded-2xl bg-white p-4 shadow-sm ring-1 ring-emerald-900/5"
             >
-              <Link href={`/expenses/new?id=${e.id}`} className="min-w-0 flex-1">
+              <Link href={e.id.startsWith("month:")?`/expenses/shipments?month=${e.id.slice(6)}`:`/expenses/new?id=${e.id}`} className="min-w-0 flex-1">
                 <p className="font-semibold text-emerald-950">
                   {labelCategory(e.category)}{" "}
                   <span className="text-xs font-medium uppercase text-emerald-900/50">{e.type}</span>
                 </p>
                 <p className="text-sm text-emerald-900/60">
-                  {fmtDate(e.date)}
-                  {e.notes ? ` · ${e.notes}` : ""}
+                  {e.id.startsWith("month:")?monthKey(e.date):fmtDate(e.date)}
+                  {!e.id.startsWith("month:") && e.notes ? ` · ${e.notes}` : ""}
                 </p>
-                <p className="mt-1 text-xs font-medium text-teal-800">Tap to add more</p>
+                <p className="mt-1 text-xs font-medium text-teal-800">{e.id.startsWith("month:")?"View parcel charges and manual entries":"Tap to add more"}</p>
               </Link>
               <div className="shrink-0 text-right">
                 <p className="font-bold">{money(roundMoney(e.amount))}</p>
-                <DeleteExpenseButton id={e.id} />
+                {!e.id.startsWith("month:") ? <DeleteExpenseButton id={e.id} /> : null}
               </div>
             </li>
           ))}
