@@ -150,7 +150,7 @@ export async function deletePayment(paymentId: string) {
 
   const invoiceIds = [...new Set(payment.allocations.map((a) => a.invoiceId))];
   const hasReturn = await prisma.salesReturn.count({ where: { invoiceId: { in: invoiceIds } } });
-  if (hasReturn) return { error: "This payment belongs to a returned sale. Record any money paid back using Refund paid on the invoice." };
+  if (hasReturn) return { error: "This payment belongs to a returned sale and must remain in the payment history." };
   const customerId = payment.customerId;
 
   await prisma.$transaction(async (tx) => {
