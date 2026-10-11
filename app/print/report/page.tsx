@@ -1,5 +1,6 @@
 import { PageHeader } from "@/components/page-header";
 import { Card } from "@/components/ui";
+import { reportColumns } from "@/lib/report-values";
 import { reportData } from "@/lib/reports";
 import { formatReportRange, monthRange } from "@/lib/dates";
 import { money } from "@/lib/money";
@@ -18,7 +19,7 @@ export default async function PrintReportPage({
   const from = sp.from ?? range.from;
   const to = sp.to ?? range.to;
   const data = await reportData(type, new Date(from), new Date(to));
-  const keys = data.rows[0] ? Object.keys(data.rows[0]) : [];
+  const keys = reportColumns(data.rows as Record<string, unknown>[]);
   const back = `/reports?type=${encodeURIComponent(type)}&from=${from}&to=${to}`;
 
   return (
