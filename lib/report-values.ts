@@ -21,6 +21,8 @@ export function reportCity(savedCity: string) {
   const raw = savedCity.trim().replace(/\s+/g, " ");
   if (!raw) return "Unspecified";
   const first = raw.split(/[,(]/, 1)[0].trim();
+  const code = first.match(/^(LHE|LHR|KHI|ISB|RWP|FSD|PSH|PEW|QTA|MUX|MUL|HYD|SKT|GRY|GJW|BWP|RYK)\b/i)?.[0];
+  if (code) return canonicalizeCity(code);
   for (const city of citiesByLength) {
     if (first.toLowerCase()===city.toLowerCase() || first.toLowerCase().startsWith(city.toLowerCase()+" ")) return city;
   }
