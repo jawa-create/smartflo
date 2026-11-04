@@ -36,7 +36,6 @@ export async function GET(req: NextRequest) {
         address: c.address,
         balance: c.balance,
         walkIn: c.walkIn,
-        code: c.id.slice(-4).toUpperCase(),
         lastInvoiceDate: c.invoices[0]?.date ?? null,
         lastInvoiceNumber: c.invoices[0]?.number ?? null,
       })),

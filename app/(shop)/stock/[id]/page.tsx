@@ -1,14 +1,14 @@
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import { prisma } from "@/lib/prisma";
 import { getSession } from "@/lib/session";
-import { money, moneyClass, round2 } from "@/lib/money";
+import { money, round2 } from "@/lib/money";
 import { fmtDate, startOfDay, toInputDate } from "@/lib/dates";
 import { Badge, Card, PrimaryLink } from "@/components/ui";
 import { PageHeader } from "@/components/page-header";
 import { ProductForm } from "@/components/product-form";
 import { ProductDeleteButton } from "@/components/product-delete-button";
 import { AdjustForm } from "@/components/adjust-form";
+import { SoldHistory } from "@/components/sold-history";
 import { formatInvoiceNumber, getInvoiceNumberDigits } from "@/lib/numbers";
 
 export const dynamic = "force-dynamic";
@@ -62,6 +62,17 @@ export default async function ProductDetailPage({
     })
     .filter((l) => l.netQty > 0.0001);
   const soldQty = salesNet.reduce((s, l) => s + l.netQty, 0);
+  const soldLines = salesNet.map((line) => ({
+    id: line.id,
+    invoiceId: line.invoice.id,
+    invoiceNumber: formatInvoiceNumber(line.invoice.number, digits),
+    customerName: line.invoice.customer.name,
+    date: fmtDate(line.invoice.date),
+    qty: line.netQty,
+    freeQty: line.freeQty,
+    returned: line.returned,
+    amount: round2(line.netQty * line.unitPrice),
+  }));
 
   return (
     <div className="space-y-4">
@@ -101,43 +112,11 @@ export default async function ProductDetailPage({
           <h2 className="font-semibold">Sold to</h2>
           {salesNet.length > 0 ? (
             <p className="text-xs text-emerald-900/55">
-              Last {salesNet.length} · {soldQty} pcs
+              {salesNet.length} sales · {soldQty} pcs
             </p>
           ) : null}
         </div>
-        {salesNet.length === 0 ? (
-          <p className="text-sm text-emerald-900/60">No sales yet.</p>
-        ) : (
-          <ul className="space-y-2 text-sm">
-            {salesNet.map((line) => {
-              const free = line.freeQty > 0 ? ` +${line.freeQty} free` : "";
-              const amount = round2(line.netQty * line.unitPrice);
-              return (
-                <li key={line.id}>
-                  <Link
-                    href={`/invoices/${line.invoice.id}`}
-                    className="-mx-1 flex items-start justify-between gap-3 rounded-xl px-1 py-1.5 hover:bg-emerald-50/80"
-                  >
-                    <div className="min-w-0">
-                      <p className="truncate font-medium text-emerald-950">
-                        {line.invoice.customer.name}
-                      </p>
-                      <p className="mt-0.5 text-xs text-emerald-900/60">
-                        {fmtDate(line.invoice.date)} · #
-                        {formatInvoiceNumber(line.invoice.number, digits)} · qty {line.netQty}
-                        {free}
-                        {line.returned > 0 ? ` · returned ${line.returned}` : ""}
-                      </p>
-                    </div>
-                    <span className={`shrink-0 font-semibold ${moneyClass}`}>
-                      {money(amount)}
-                    </span>
-                  </Link>
-                </li>
-              );
-            })}
-          </ul>
-        )}
+        <SoldHistory lines={soldLines} />
       </Card>
 
       <Card>
