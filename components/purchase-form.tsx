@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { createPurchase } from "@/actions/purchases";
 import { ErrorText, Label, PrimaryButton, fieldClass } from "@/components/ui";
 
-type Product = { id: string; name: string; defaultCost: number; salePrice: number; unit: string };
+type Product = { id: string; name: string; defaultCost: number; salePrice: number; unit: string; qty: number };
 type Line = {
   product: Product;
   qty: number;
@@ -99,8 +99,11 @@ export function PurchaseForm() {
             ) : (
               products.map((p) => (
                 <li key={p.id}>
-                  <button className="w-full px-3 py-3 text-left" onClick={() => add(p)}>
-                    {p.name}
+                  <button className="flex w-full items-center justify-between gap-3 px-3 py-3 text-left" onClick={() => add(p)}>
+                    <span>{p.name}</span>
+                    <span className="shrink-0 text-sm text-emerald-900/60">
+                      {p.qty} {p.unit} in stock
+                    </span>
                   </button>
                 </li>
               ))
@@ -112,9 +115,14 @@ export function PurchaseForm() {
       </div>
       {lines.map((l, idx) => (
         <div key={idx} className="space-y-2 rounded-xl bg-white p-3 ring-1 ring-emerald-900/10">
-          <div className="flex justify-between">
-            <p className="font-medium">{l.product.name}</p>
-            <button className="text-sm text-red-700" onClick={() => setLines(lines.filter((_, i) => i !== idx))}>
+          <div className="flex justify-between gap-3">
+            <div>
+              <p className="font-medium">{l.product.name}</p>
+              <p className="text-xs text-emerald-900/60">
+                Current stock: {l.product.qty} {l.product.unit}
+              </p>
+            </div>
+            <button className="shrink-0 text-sm text-red-700" onClick={() => setLines(lines.filter((_, i) => i !== idx))}>
               Remove
             </button>
           </div>
