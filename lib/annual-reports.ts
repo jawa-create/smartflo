@@ -8,37 +8,13 @@ import { annualTotals, MONTHS, MONTH_NAMES, type AnnualKind, type AnnualSection,
 export async function getAnnualReports(yearChoice: string, kindChoice: string) {
   const currentKey = monthKey(new Date());
   const currentYear = Number(currentKey.slice(0,4));
-  const [archive, dates, expenseDates, liveSales] = await Promise.all([
+  const [archive, dates, expenseDates] = await Promise.all([
     prisma.reportArchive.findUnique({ where: { key: "annual-history" }, select: { data: true } }),
     prisma.invoice.findMany({ where: { date: { gte: REPORT_START } }, select: { date: true }, distinct: ["date"] }),
     prisma.expense.findMany({ where: { date: { gte: REPORT_START } }, select: { date: true }, distinct: ["date"] }),
-    prisma.invoice.findMany({
-      where: { date: { gte: REPORT_START } },
-      select: {
-        date: true, total: true, subtotal: true, discount: true, deliveryCharge: true,
-        salesReturns: { select: { deliveryRefund: true } },
-        lines: { select: { qty: true, lineTotal: true, returnLines: { select: { qty: true } } } },
-      },
-    }),
   ]);
   const history = (archive?.data as unknown as { reports: HistoricalSection[] } | null)?.reports ?? [];
   const years = [...new Set([...history.map(h => h.year), currentYear, ...[...dates, ...expenseDates].filter(d => d.date >= REPORT_START).map(d => Number(monthKey(d.date).slice(0,4)))])].sort((a,b) => b-a);
-  const yearSales: Record<number, number> = {};
-  for (const y of years) {
-    if (y < 2026) {
-      const old = history.find((h) => h.year === y && h.type === "sales");
-      const total = old?.total?.values?.[0];
-      yearSales[y] = typeof total === "number"
-        ? roundMoney(total)
-        : roundMoney(sumAmounts((old?.months ?? []).map((row) => (typeof row.values[0] === "number" ? row.values[0] : 0))));
-    } else {
-      yearSales[y] = roundMoney(sumAmounts(
-        liveSales
-          .filter((invoice) => monthKey(invoice.date).slice(0, 4) === String(y))
-          .map((invoice) => invoiceReturnState(invoice).netTotal),
-      ));
-    }
-  }
   const year = /^\d{4}$/.test(yearChoice) && years.includes(Number(yearChoice)) ? Number(yearChoice) : currentYear;
   const selectedYears = yearChoice === "all" ? years.slice().reverse() : [year];
   const kinds: AnnualKind[] = kindChoice === "all" ? ["sales", "office", "household"] : [(["sales", "office", "household"].includes(kindChoice) ? kindChoice : "sales") as AnnualKind];
@@ -127,5 +103,5 @@ export async function getAnnualReports(yearChoice: string, kindChoice: string) {
       sections.push({kind,title,year:y,columns:[],rows:[],tables,yearTotal:roundMoney(historyTotal+sumAmounts(live.map(e=>e.amount))),note:y===2026 ? "January-August: saved history. September onward: each month's actual expense categories." : "Each month's expense names and amounts come from the app."});
     }
   }
-  return { years, yearChoice:yearChoice==="all"?"all":String(year), yearSales, sections };
+  return { years, yearChoice:yearChoice==="all"?"all":String(year), sections };
 }
