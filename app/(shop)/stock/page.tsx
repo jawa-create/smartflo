@@ -39,7 +39,6 @@ export default async function StockPage() {
     <div>
       <PageHeader
         title="Stock"
-        subtitle="Qty and nearest expiry"
         action={<PrimaryLink href="/stock/new">Add product</PrimaryLink>}
       />
       <StockBrowser products={rows} />

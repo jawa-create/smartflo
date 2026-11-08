@@ -70,7 +70,6 @@ export default async function ShipmentDetailPage({
         </div>
       </Card>
 
-      <p className="rounded-xl bg-emerald-50 p-3 text-sm">Historical invoice-linked record · read-only. Current COD collections are managed from tracked parcels.</p>
       <Link href="/shipments/history" className="block py-3 font-semibold text-teal-800">Back to previous COD history</Link>
     </div>
   );

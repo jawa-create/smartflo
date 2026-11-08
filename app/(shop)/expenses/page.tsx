@@ -86,7 +86,6 @@ export default async function ExpensesPage({
                   {e.id.startsWith("month:")?monthKey(e.date):fmtDate(e.date)}
                   {!e.id.startsWith("month:") && e.notes ? ` · ${e.notes}` : ""}
                 </p>
-                <p className="mt-1 text-xs font-medium text-teal-800">{e.id.startsWith("month:")?"View parcel charges and manual entries":"Tap to add more"}</p>
               </Link>
               <div className="shrink-0 text-right">
                 <p className="font-bold">{money(roundMoney(e.amount))}</p>

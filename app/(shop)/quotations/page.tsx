@@ -24,7 +24,6 @@ export default async function QuotationsPage() {
     <div>
       <PageHeader
         title="Invoice generator"
-        subtitle="Custom invoices for clients — not linked to stock. Last 5 kept."
         action={
           <Link
             href="/quotations/new"
@@ -36,10 +35,7 @@ export default async function QuotationsPage() {
       />
 
       {quotations.length === 0 ? (
-        <Empty
-          title="No custom invoices yet"
-          hint="Create one with any client name and product text — same idea as Excel, faster on phone."
-        />
+        <Empty title="No custom invoices yet" />
       ) : (
         <ul className="space-y-2">
           {quotations.map((q) => (

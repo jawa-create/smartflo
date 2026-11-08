@@ -56,7 +56,7 @@ export default async function EditInvoicePage({
 
   return (
     <div>
-      <PageHeader title={`Edit ${invLabel}`} subtitle="Change products, qty, or prices" />
+      <PageHeader title={`Edit ${invLabel}`} />
       <EditInvoiceForm
         invoiceId={inv.id}
         invoiceLabel={invLabel}

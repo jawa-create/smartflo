@@ -72,11 +72,10 @@ export function PrimaryLink({
   );
 }
 
-export function Empty({ title, hint }: { title: string; hint?: string }) {
+export function Empty({ title }: { title: string }) {
   return (
     <div className="rounded-2xl border border-dashed border-emerald-900/20 p-8 text-center text-emerald-900/70">
       <p className="font-medium">{title}</p>
-      {hint ? <p className="mt-1 text-sm">{hint}</p> : null}
     </div>
   );
 }

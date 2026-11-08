@@ -9,7 +9,7 @@ export default async function AnnualReportsPage({ searchParams }: { searchParams
   const type = ["sales", "office", "household", "all"].includes(sp.type ?? "") ? sp.type! : "sales";
   const data = await getAnnualReports(sp.year ?? "", type);
   return <div className="space-y-4">
-    <PageHeader title="Monthly & Yearly Reports" subtitle="Saved history and app records from September 2026" />
+    <PageHeader title="Monthly & Yearly Reports" />
     <form className="grid grid-cols-2 gap-2">
       <label className="text-sm">Year<select name="year" defaultValue={data.yearChoice} className="mt-1 w-full rounded-xl border bg-white p-3"><option value="all">All years</option>{data.years.map(y => <option key={y} value={y}>{y}</option>)}</select></label>
       <label className="text-sm">Report<select name="type" defaultValue={type} className="mt-1 w-full rounded-xl border bg-white p-3"><option value="sales">Yearly Sales Report</option><option value="office">Office Expenses</option><option value="household">Home Expenses</option><option value="all">All three reports</option></select></label>
@@ -17,7 +17,6 @@ export default async function AnnualReportsPage({ searchParams }: { searchParams
     </form>
     {data.sections.map((section, index) => <section key={index} className="rounded-2xl bg-white p-3 shadow-sm ring-1 ring-emerald-900/5">
       <h2 className="font-semibold text-emerald-950">{section.title} · {section.year}</h2>
-      <p className="mb-3 text-xs text-emerald-900/70">{section.note}</p>
       <div className="space-y-3">
         {(section.tables ?? [{ columns: section.columns, rows: section.rows }]).map((table, t) => {
           const compact = table.month != null && table.rows.length === 1 && table.columns[0] === "Month";

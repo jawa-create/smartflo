@@ -13,7 +13,7 @@ export default async function NewInvoicePage() {
   ]);
   return (
     <div>
-      <PageHeader title="New invoice" subtitle="Search → qty → save" />
+      <PageHeader title="New invoice" />
       <InvoiceForm
         warningDays={settings?.expiryWarningDays ?? 180}
         suggestedInvoiceNo={invoiceNo.display}

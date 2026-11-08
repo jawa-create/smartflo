@@ -24,11 +24,7 @@ export default async function ReturnsPage() {
 
   return (
     <div className="space-y-4">
-      <PageHeader title="Returns" subtitle="Start from an invoice or purchase" />
-      <p className="text-sm text-emerald-900/70">
-        Open an invoice and tap Return items (stock is added back), or open a purchase and tap Return
-        to supplier. To bring in new stock, use Receive stock.
-      </p>
+      <PageHeader title="Returns" />
       <PrimaryLink href="/purchases/new">Receive stock</PrimaryLink>
       <Card>
         <h2 className="mb-2 font-semibold">Sales returns</h2>

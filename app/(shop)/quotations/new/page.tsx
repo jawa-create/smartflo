@@ -10,7 +10,6 @@ export default async function NewQuotationPage() {
     <div>
       <PageHeader
         title="New custom invoice"
-        subtitle="Free-text client and products — does not touch stock"
       />
       <QuotationForm
         mode="create"

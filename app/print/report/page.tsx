@@ -25,13 +25,6 @@ export default async function PrintReportPage({
   return (
     <div className="mx-auto min-h-dvh max-w-4xl bg-white px-4 py-6 text-black">
       <div className="no-print mb-4 space-y-3">
-        <div className="rounded-2xl bg-amber-50 p-4 text-sm text-amber-950 ring-1 ring-amber-200">
-          <p className="font-semibold">How to print this report</p>
-          <p className="mt-1">
-            Press <strong>Cmd+P</strong> (Mac) or <strong>Ctrl+P</strong> (Windows). Prefer Chrome or
-            Safari — avoid Print inside Cursor (it can close the app).
-          </p>
-        </div>
         <Link
           href={back}
           className="inline-flex rounded-xl bg-emerald-50 px-4 py-3 font-semibold text-teal-900 ring-1 ring-emerald-900/10"

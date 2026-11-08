@@ -6,12 +6,10 @@ export function FilterSearchInput({
   value,
   onChange,
   placeholder,
-  hint = "Type a few letters to search.",
 }: {
   value: string;
   onChange: (value: string) => void;
   placeholder: string;
-  hint?: string;
 }) {
   return (
     <div className="mb-3">
@@ -22,7 +20,6 @@ export function FilterSearchInput({
         onChange={(e) => onChange(e.target.value)}
         autoComplete="off"
       />
-      {!value.trim() ? <p className="mt-1 text-xs text-[var(--muted)]">{hint}</p> : null}
     </div>
   );
 }

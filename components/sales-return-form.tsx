@@ -32,7 +32,6 @@ export function SalesReturnForm({ invoiceId, lines }: { invoiceId: string; lines
 
   return (
     <div className="space-y-3">
-      <p className="text-sm text-emerald-900/70">Return selected quantities or the remaining full invoice. Sales, product cost and pending amounts will be reversed for these items. Replacement purchases use a new invoice.</p>
       <SecondaryButton type="button" disabled={pending} onClick={() => setQty(Object.fromEntries(lines.map(l => [l.id, Math.max(0, l.sold - l.returned)])))}>Select full remaining invoice</SecondaryButton>
       {lines.map((l) => {
         const max = l.sold - l.returned;

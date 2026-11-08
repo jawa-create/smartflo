@@ -86,12 +86,9 @@ export function CustomerForm({
             New customer
           </button>
         </div>
-        <p className="mt-1.5 text-xs text-emerald-900/55">
-          New stays new for 2 months, then becomes old automatically. Default is old.
-        </p>
       </div>
       <div>
-        <Label>Opening balance (before September)</Label>
+        <Label>Opening balance</Label>
         <input
           className={fieldClass}
           name="openingBalance"
@@ -99,10 +96,6 @@ export function CustomerForm({
           step="0.01"
           defaultValue={customer?.openingBalance ?? 0}
         />
-        <p className="mt-1 text-xs text-emerald-900/55">
-          Money they already owed before you started recording invoices here. Overall payments clear
-          this first.
-        </p>
       </div>
       <ErrorText>{error}</ErrorText>
       <PrimaryButton disabled={pending}>{pending ? "Saving…" : "Save customer"}</PrimaryButton>

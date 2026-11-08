@@ -186,12 +186,11 @@ export function InvoiceBrowser({
         value={q}
         onChange={setQ}
         placeholder="Search customer, city, or invoice number"
-        hint="Type to filter instantly. List is newest invoice number first."
       />
 
       {/* ── Invoice list ── */}
       {invoices.length === 0 ? (
-        <Empty title="No invoices found" hint="Try a different date range or filter." />
+        <Empty title="No invoices found" />
       ) : filtered.length === 0 ? (
         <p className="rounded-xl bg-white px-3 py-3 text-sm text-[var(--muted)] ring-1 ring-emerald-900/10">
           No invoice matches &ldquo;{q.trim()}&rdquo;

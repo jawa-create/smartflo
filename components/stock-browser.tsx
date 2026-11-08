@@ -33,10 +33,9 @@ export function StockBrowser({ products }: { products: StockRow[] }) {
         value={q}
         onChange={setQ}
         placeholder="Search products"
-        hint="Type a few letters to filter the list."
       />
       {products.length === 0 ? (
-        <Empty title="No products" hint="Add a product with opening qty, or receive stock later." />
+        <Empty title="No products" />
       ) : filtered.length === 0 ? (
         <p className="rounded-xl bg-white px-3 py-3 text-sm text-[var(--muted)] ring-1 ring-emerald-900/10">
           No product matches “{q.trim()}”

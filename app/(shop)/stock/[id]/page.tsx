@@ -80,9 +80,6 @@ export default async function ProductDetailPage({
       <PrimaryLink href="/purchases/new">Receive stock</PrimaryLink>
       <Card>
         <p className="mb-2 font-semibold">Batches</p>
-        <p className="mb-3 text-xs text-emerald-900/55">
-          Fix quantity or expiry here — both are saved on the batch you counted.
-        </p>
         <ul className="space-y-2 text-sm">
           {product.batches.length === 0 ? <li>No batches yet.</li> : null}
           {product.batches.map((b) => {
