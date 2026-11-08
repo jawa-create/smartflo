@@ -10,9 +10,7 @@ export type CustomerRow = {
   id: string;
   name: string;
   address: string;
-  phone: string;
   balance: number;
-  walkIn: boolean;
   lifecycle: "new" | "old";
 };
 
@@ -24,8 +22,7 @@ export function CustomerBrowser({ customers }: { customers: CustomerRow[] }) {
     return customers.filter(
       (c) =>
         c.name.toLowerCase().includes(needle) ||
-        c.address.toLowerCase().includes(needle) ||
-        c.phone.toLowerCase().includes(needle),
+        c.address.toLowerCase().includes(needle),
     );
   }, [q, customers]);
 
@@ -34,7 +31,7 @@ export function CustomerBrowser({ customers }: { customers: CustomerRow[] }) {
       <FilterSearchInput
         value={q}
         onChange={setQ}
-        placeholder="Search name, city, or phone"
+        placeholder="Search name or city"
       />
       {customers.length === 0 ? (
         <Empty title="No customers" />
@@ -52,7 +49,7 @@ export function CustomerBrowser({ customers }: { customers: CustomerRow[] }) {
                     {c.name}
                   </p>
                   <p className="text-sm text-[var(--muted)]">
-                    {[c.address || "No city", c.phone || "No phone"].join(" · ")}
+                    {c.address || "No city"}
                     {c.lifecycle === "new" ? " · New" : ""}
                   </p>
                 </div>

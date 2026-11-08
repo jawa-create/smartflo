@@ -18,7 +18,8 @@ export async function saveCustomer(formData: FormData) {
   await requireUser();
   const id = String(formData.get("id") ?? "");
   const name = String(formData.get("name") ?? "").trim();
-  const phone = String(formData.get("phone") ?? "").trim();
+  const phoneField = formData.get("phone");
+  const phone = phoneField === null ? undefined : String(phoneField).trim();
   const address = canonicalizeCity(String(formData.get("address") ?? ""));
   const openingBalance = Number(formData.get("openingBalance") ?? 0);
   const segment = parseSegment(formData.get("segment"));
@@ -33,7 +34,7 @@ export async function saveCustomer(formData: FormData) {
     });
     await prisma.customer.update({
       where: { id },
-      data: { name, phone, address, openingBalance, newUntil },
+      data: { name, ...(phone !== undefined ? { phone } : {}), address, openingBalance, newUntil },
     });
     await recalcCustomerBalance(prisma, id);
   } else {
@@ -41,7 +42,7 @@ export async function saveCustomer(formData: FormData) {
     const c = await prisma.customer.create({
       data: {
         name,
-        phone,
+        phone: phone ?? "",
         address,
         openingBalance,
         balance: openingBalance,

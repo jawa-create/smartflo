@@ -339,14 +339,25 @@ export async function updateInvoice(input: {
         });
 
         // Manage payment updates when editing invoice
-        const isCod = inv.paymentCategory !== "shop" || inv.status === "cod";
-        if (isCod && input.payMode && input.payMode !== "cod") throw new StockError("COD invoice payment categories cannot be changed here");
-        if (!isCod && input.payMode === "cod") {
+        const wasCod = inv.paymentCategory !== "shop" || inv.status === "cod";
+        if (wasCod && input.payMode && input.payMode !== "cod") {
+          if (inv.allocations.length) {
+            throw new StockError("This invoice has a recorded payment. Reverse it before changing payment status.");
+          }
+          if (inv.shipments.some((s) => s.type === "cod" && s.deliveryStatus !== "return_to_origin")) {
+            throw new StockError("This invoice has a linked COD parcel. Correct it in Previous COD history first.");
+          }
+          await tx.invoice.update({
+            where: { id: inv.id },
+            data: { paymentCategory: "shop", status: "unpaid" },
+          });
+        }
+        if (!wasCod && input.payMode === "cod") {
           if (inv.allocations.length) throw new StockError("This invoice already has payments. Preserve its payment history and create a new COD invoice instead.");
           await tx.invoice.update({ where: { id: inv.id }, data: { paymentCategory: "cod", status: "cod" } });
         }
 
-        if (!isCod && input.payMode !== undefined) {
+        if (input.payMode && input.payMode !== "cod") {
           if (input.payMode === "credit") {
             // Clear Take payment + "Paid with invoice" so status goes back to Credit
             await clearShopInvoicePayments(tx, inv.id);
@@ -397,7 +408,7 @@ export async function updateInvoice(input: {
               });
             }
           }
-        } else if (!isCod) {
+        } else if (!wasCod && !input.payMode) {
           // Default: keep create-time payment in sync with total/date when it was the only shop payment
           const withInvoice = inv.allocations.filter(
             (a) => a.payment.notes === "Paid with invoice" && a.payment.method !== "cod",

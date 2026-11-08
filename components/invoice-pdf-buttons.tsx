@@ -9,7 +9,6 @@ export type InvoicePdfData = {
   number: string;
   date: string;
   customerName: string;
-  customerPhone?: string;
   customerCity?: string;
   lines: { name: string; qty: string; price: string; amount: string }[];
   subtotal: string;
@@ -21,7 +20,6 @@ export type InvoicePdfData = {
 
 export type StatementPdfData = {
   customerName: string;
-  customerPhone?: string;
   customerCity?: string;
   date: string;
   /** Opening debt and dated activity, including older receipts; payment amounts are formatted negative. */
@@ -130,10 +128,6 @@ function drawPdf(data: InvoicePdfData) {
   doc.text(data.customerName, margin, y);
   doc.setFont("helvetica", "normal");
   doc.setFontSize(compact ? 10 : 12);
-  if (data.customerPhone) {
-    y += compact ? 5 : 7;
-    doc.text(data.customerPhone, margin, y);
-  }
   if (data.customerCity) {
     y += compact ? 5 : 7;
     doc.setTextColor(90, 90, 90);
@@ -275,7 +269,7 @@ function drawStatementPdf(data: StatementPdfData) {
       doc.setFont("helvetica", "normal");
       doc.setFontSize(10);
       doc.setTextColor(90, 90, 90);
-      const sub = [data.customerPhone, data.customerCity].filter(Boolean).join(" · ");
+      const sub = data.customerCity;
       if (sub) {
         y += 6;
         doc.text(sub, margin, y + 4);

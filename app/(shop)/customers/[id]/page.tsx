@@ -1,4 +1,4 @@
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { prisma } from "@/lib/prisma";
 import { money, moneyClass } from "@/lib/money";
 import { fmtDate } from "@/lib/dates";
@@ -63,6 +63,7 @@ export default async function CustomerDetailPage({
     }),
   ]);
   if (!customer) notFound();
+  if (customer.walkIn) redirect("/customers");
 
   const lifecycle = customerLifecycleAt(customer);
   const productMap = new Map<string, { name: string; qty: number; amount: number }>();
@@ -171,7 +172,6 @@ export default async function CustomerDetailPage({
 
   const statementData = {
     customerName: customer.name,
-    customerPhone: customer.phone || undefined,
     customerCity: customer.address || undefined,
     date: fmtDate(new Date()),
     lines: ledger.map(({ label, date, amount, isPayment }) => ({

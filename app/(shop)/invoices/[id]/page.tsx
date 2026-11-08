@@ -47,7 +47,6 @@ export default async function InvoiceDetailPage({
     number: invLabel,
     date: fmtDate(inv.date),
     customerName: inv.customer.name,
-    customerPhone: inv.customer.phone || undefined,
     customerCity: inv.customer.address || undefined,
     lines: inv.lines.map((l) => ({
       name: l.product.name,
@@ -76,7 +75,6 @@ export default async function InvoiceDetailPage({
             <Link href={`/customers/${inv.customerId}`} className="text-lg font-semibold text-teal-900">
               {inv.customer.name}
             </Link>
-            {inv.customer.phone ? <p className="text-sm">{inv.customer.phone}</p> : null}
             {inv.orderSource ? (
               <p className="mt-1 text-sm text-emerald-900/70">Source: {inv.orderSource}</p>
             ) : null}

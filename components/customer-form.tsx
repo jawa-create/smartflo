@@ -13,7 +13,6 @@ export function CustomerForm({
   customer?: {
     id: string;
     name: string;
-    phone?: string;
     address: string;
     openingBalance: number;
     newUntil?: Date | string | null;
@@ -49,15 +48,6 @@ export function CustomerForm({
       <div>
         <Label>City</Label>
         <CityInput name="address" defaultValue={customer?.address ?? ""} placeholder="Start typing city" />
-      </div>
-      <div>
-        <Label>Phone (optional)</Label>
-        <input
-          className={fieldClass}
-          name="phone"
-          placeholder="Helps tell same names apart"
-          defaultValue={customer?.phone}
-        />
       </div>
       <div>
         <Label>Customer type</Label>

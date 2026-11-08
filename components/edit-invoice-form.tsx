@@ -419,7 +419,7 @@ export function EditInvoiceForm({
       <div className="space-y-2 rounded-xl bg-white p-3 ring-1 ring-emerald-900/10">
         <Label>Payment status / situation</Label>
         <div className="grid grid-cols-2 gap-2">
-          <button disabled={initialPaymentCategory !== "shop" || initialStatus === "cod"}
+          <button
             type="button"
             onClick={() => {
               setPayMode("paid");
@@ -433,7 +433,6 @@ export function EditInvoiceForm({
           </button>
           <button
             type="button"
-            disabled={initialPaymentCategory !== "shop" || initialStatus === "cod"}
             onClick={() => setPayMode("partial")}
             className={`rounded-xl px-2 py-3 text-sm font-semibold disabled:opacity-50 ${
               payMode === "partial" ? "bg-teal-700 text-white" : "bg-emerald-50 text-teal-900 ring-1 ring-emerald-900/10"
@@ -443,7 +442,6 @@ export function EditInvoiceForm({
           </button>
           <button
             type="button"
-            disabled={initialPaymentCategory !== "shop" || initialStatus === "cod"}
             onClick={() => {
               setPayMode("credit");
               setPayAmount(0);
