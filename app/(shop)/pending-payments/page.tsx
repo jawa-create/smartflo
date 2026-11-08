@@ -140,16 +140,12 @@ export default async function PendingPaymentsPage() {
                     </p>
                   </div>
                 </div>
-                <div className="shrink-0 text-right">
-                  <p className="text-[11px] font-medium text-emerald-900/60">Total pending</p>
-                  <p className="mt-0.5 text-sm font-semibold text-amber-800">{money(customer.total)}</p>
-                  <Link
-                    href={`/payments/new?customerId=${customer.customerId}&amount=${customer.total}`}
-                    className="mt-2 inline-flex rounded-xl bg-teal-700 px-3 py-2 text-sm font-semibold text-white"
-                  >
-                    Take payment
-                  </Link>
-                </div>
+                <Link
+                  href={`/payments/new?customerId=${customer.customerId}&amount=${customer.total}`}
+                  className="shrink-0 rounded-xl bg-teal-700 px-3 py-2 text-sm font-semibold text-white"
+                >
+                  Take payment
+                </Link>
               </div>
 
               <ul className="mt-3 divide-y divide-emerald-900/5">
@@ -193,6 +189,13 @@ export default async function PendingPaymentsPage() {
                   </li>
                 ))}
               </ul>
+
+              {customer.invoices.length + (customer.opening > 0.009 ? 1 : 0) > 1 ? (
+                <div className="mt-3 flex items-center justify-between border-t border-emerald-900/5 pt-3">
+                  <span className="text-sm font-medium text-emerald-900/70">Total pending</span>
+                  <span className="text-base font-bold text-amber-800">{money(customer.total)}</span>
+                </div>
+              ) : null}
             </Card>
           ))}
         </div>
