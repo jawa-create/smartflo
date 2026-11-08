@@ -44,8 +44,8 @@ export function CustomerBrowser({ customers }: { customers: CustomerRow[] }) {
           {filtered.map((c, index) => (
             <li key={c.id}>
               <Link href={`/customers/${c.id}`} className="list-row">
-                <div className="flex min-w-0 items-center gap-3">
-                  <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-emerald-50 text-[11px] font-semibold tabular-nums text-teal-800 ring-1 ring-emerald-900/10">
+                <div className="flex min-w-0 items-start gap-3">
+                  <span className="mt-0.5 flex size-7 shrink-0 items-center justify-center rounded-full bg-emerald-50 text-[11px] font-semibold tabular-nums text-teal-800 ring-1 ring-emerald-900/10">
                     {index + 1}
                   </span>
                   <div className="min-w-0">
