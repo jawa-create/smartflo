@@ -22,7 +22,11 @@ export default async function CustomersPage() {
 
   return (
     <div>
-      <PageHeader title="Customers" action={<PrimaryLink href="/customers/new">Add</PrimaryLink>} />
+      <PageHeader
+        title="Customers"
+        subtitle={`${rows.length} ${rows.length === 1 ? "customer" : "customers"}`}
+        action={<PrimaryLink href="/customers/new">Add</PrimaryLink>}
+      />
       <CustomerBrowser customers={rows} />
     </div>
   );

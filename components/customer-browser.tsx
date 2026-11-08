@@ -41,20 +41,25 @@ export function CustomerBrowser({ customers }: { customers: CustomerRow[] }) {
         </p>
       ) : (
         <ul className="space-y-2">
-          {filtered.map((c) => (
+          {filtered.map((c, index) => (
             <li key={c.id}>
               <Link href={`/customers/${c.id}`} className="list-row">
-                <div>
-                  <p className="font-semibold">
-                    {c.name}
-                  </p>
-                  <p className="text-sm text-[var(--muted)]">
-                    {c.address || "No city"}
-                    {c.lifecycle === "new" ? " · New" : ""}
-                  </p>
+                <div className="flex min-w-0 items-center gap-3">
+                  <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-emerald-50 text-[11px] font-semibold tabular-nums text-teal-800 ring-1 ring-emerald-900/10">
+                    {index + 1}
+                  </span>
+                  <div className="min-w-0">
+                    <p className="font-semibold">
+                      {c.name}
+                    </p>
+                    <p className="text-sm text-[var(--muted)]">
+                      {c.address || "No city"}
+                      {c.lifecycle === "new" ? " · New" : ""}
+                    </p>
+                  </div>
                 </div>
                 <p
-                  className={`font-semibold ${c.balance > 0 ? "text-[#7a5416]" : "text-[var(--brand)]"}`}
+                  className={`shrink-0 font-semibold ${c.balance > 0 ? "text-[#7a5416]" : "text-[var(--brand)]"}`}
                 >
                   {money(c.balance)}
                 </p>
