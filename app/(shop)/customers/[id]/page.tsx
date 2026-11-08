@@ -216,7 +216,7 @@ export default async function CustomerDetailPage({
       </Card>
       <div className="grid grid-cols-2 gap-2">
         <PrimaryLink href={`/invoices/new`}>New invoice</PrimaryLink>
-        <PrimaryLink href={`/payments/new?customerId=${customer.id}`}>Take payment</PrimaryLink>
+        <PrimaryLink href={`/payments/new?customerId=${customer.id}&amount=${customer.balance}`}>Take payment</PrimaryLink>
       </div>
 
       <Card>
