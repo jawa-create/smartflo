@@ -1,5 +1,5 @@
-export const RECEIPT_MAX_EDGE = 1600;
-export const RECEIPT_JPEG_QUALITY = 0.82;
+export const RECEIPT_MAX_EDGE = 1280;
+export const RECEIPT_JPEG_QUALITY = 0.72;
 
 /** Resize + JPEG-compress once for faster receipt uploads. */
 export async function compressReceiptImage(file: File, maxEdge = RECEIPT_MAX_EDGE, quality = RECEIPT_JPEG_QUALITY): Promise<File> {
