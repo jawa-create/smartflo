@@ -1,0 +1,443 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("SMARTFLO_DATABASE_URL")
+}
+
+model User {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  name         String
+  passwordHash String
+  role         String   @default("staff")
+  active       Boolean  @default(true)
+  createdAt    DateTime @default(now())
+
+  invoices            Invoice[]
+  payments            Payment[]
+  purchases           Purchase[]
+  adjustments         StockAdjustment[]
+  expenses            Expense[]
+  refunds             Refund[]
+}
+
+model ShopSettings {
+  id                  String    @id @default("default")
+  name                String    @default("Smartflo")
+  phone               String    @default("")
+  address             String    @default("")
+  expiryWarningDays   Int       @default(180)
+  invoiceNumberDigits Int       @default(7)
+  practiceMode        Boolean   @default(false)
+  liveMode            Boolean   @default(true)
+  practiceStartedAt   DateTime?
+}
+
+model Product {
+  id          String   @id @default(cuid())
+  name        String
+  unit        String   @default("pcs")
+  salePrice   Float
+  defaultCost Float    @default(0)
+  minStock    Float    @default(0)
+  active      Boolean  @default(true)
+  /// Company or a custom owner label
+  ownerSource String   @default("Company")
+  createdAt   DateTime @default(now())
+
+  batches             Batch[]
+  invoiceLines        InvoiceLine[]
+  purchaseLines       PurchaseLine[]
+  salesReturnLines    SalesReturnLine[]
+  purchaseReturnLines PurchaseReturnLine[]
+
+  @@index([name])
+  @@index([ownerSource])
+}
+
+model Supplier {
+  id     String  @id @default(cuid())
+  name   String
+  phone  String  @default("")
+  notes  String  @default("")
+  active Boolean @default(true)
+
+  purchases Purchase[]
+  batches   Batch[]
+
+  @@index([name])
+}
+
+model Customer {
+  id             String    @id @default(cuid())
+  name           String
+  phone          String    @default("")
+  address        String    @default("")
+  openingBalance Float     @default(0)
+  balance        Float     @default(0)
+  walkIn         Boolean   @default(false)
+  active         Boolean   @default(true)
+  /// If set and still in the future, customer counts as "new"; after that they are "old".
+  newUntil       DateTime?
+
+  invoices     Invoice[]
+  payments     Payment[]
+  salesReturns SalesReturn[]
+
+  @@index([name])
+  @@index([balance])
+  @@index([newUntil])
+}
+
+model Batch {
+  id             String        @id @default(cuid())
+  productId      String
+  product        Product       @relation(fields: [productId], references: [id])
+  supplierId     String?
+  supplier       Supplier?     @relation(fields: [supplierId], references: [id])
+  purchaseLineId String?       @unique
+  purchaseLine   PurchaseLine? @relation(fields: [purchaseLineId], references: [id])
+  batchNo        String        @default("")
+  expiryDate     DateTime
+  qtyOnHand      Float
+  unitCost       Float
+  receivedAt     DateTime      @default(now())
+
+  allocations         InvoiceLineBatch[]
+  salesReturnLines    SalesReturnLine[]
+  purchaseReturnLines PurchaseReturnLine[]
+  adjustments         StockAdjustment[]
+
+  @@index([productId, expiryDate])
+}
+
+model Purchase {
+  id          String   @id @default(cuid())
+  number      Int      @unique
+  supplierId  String
+  supplier    Supplier @relation(fields: [supplierId], references: [id])
+  date        DateTime @default(now())
+  notes       String   @default("")
+  createdById String
+  createdBy   User     @relation(fields: [createdById], references: [id])
+
+  lines   PurchaseLine[]
+  returns PurchaseReturn[]
+}
+
+model PurchaseLine {
+  id         String   @id @default(cuid())
+  purchaseId String
+  purchase   Purchase @relation(fields: [purchaseId], references: [id], onDelete: Cascade)
+  productId  String
+  product    Product  @relation(fields: [productId], references: [id])
+  qty        Float
+  unitCost   Float
+  expiryDate DateTime
+  batchNo    String   @default("")
+  batch      Batch?
+}
+
+model Invoice {
+  id              String   @id @default(cuid())
+  number          Int      @unique
+  customerId      String
+  customer        Customer @relation(fields: [customerId], references: [id])
+  date            DateTime @default(now())
+  subtotal        Float
+  discount        Float    @default(0)
+  deliveryCharge  Float    @default(0)
+  total           Float
+  paidAmount      Float    @default(0)
+  status          String   @default("unpaid")
+  /// shop | cod | legacy_cod (historical invoice-linked accounting)
+  paymentCategory String   @default("shop")
+  /// Order source: Website, Instagram, etc.
+  orderSource     String   @default("")
+  notes           String   @default("")
+  createdById     String
+  createdBy       User     @relation(fields: [createdById], references: [id])
+
+  lines        InvoiceLine[]
+  allocations  PaymentAllocation[]
+  salesReturns SalesReturn[]
+  shipments    Shipment[]
+  refunds      Refund[]
+
+  @@index([date])
+  @@index([customerId])
+  @@index([status])
+  @@index([orderSource])
+}
+
+model Shipment {
+  id             String   @id @default(cuid())
+  invoiceId      String
+  invoice        Invoice  @relation(fields: [invoiceId], references: [id], onDelete: Cascade)
+  /// cod | non_cod
+  type           String
+  courier        String
+  cnNumber       String   @default("")
+  recipientName  String
+  date           DateTime
+  codAmount      Float    @default(0)
+  shippingCost   Float    @default(0)
+  /// in_transit | dispatched | out_for_delivery | delivered | return_to_origin
+  deliveryStatus String   @default("in_transit")
+  /// n_a | pending | received — COD payment status
+  paymentStatus  String   @default("n_a")
+  expenseId      String?
+  notes          String   @default("")
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  @@index([invoiceId])
+  @@index([date])
+  @@index([courier])
+  @@index([deliveryStatus])
+  @@index([paymentStatus])
+  @@index([type])
+}
+
+model InvoiceLine {
+  id        String  @id @default(cuid())
+  invoiceId String
+  invoice   Invoice @relation(fields: [invoiceId], references: [id], onDelete: Cascade)
+  productId String
+  product   Product @relation(fields: [productId], references: [id])
+  qty       Float
+  freeQty   Float   @default(0)
+  unitPrice Float
+  lineTotal Float
+
+  allocations InvoiceLineBatch[]
+  returnLines SalesReturnLine[]
+}
+
+model InvoiceLineBatch {
+  id            String      @id @default(cuid())
+  invoiceLineId String
+  invoiceLine   InvoiceLine @relation(fields: [invoiceLineId], references: [id], onDelete: Cascade)
+  batchId       String
+  batch         Batch       @relation(fields: [batchId], references: [id])
+  qty           Float
+  unitCost      Float
+}
+
+model Payment {
+  id            String   @id @default(cuid())
+  customerId    String
+  customer      Customer @relation(fields: [customerId], references: [id])
+  amount        Float
+  date          DateTime @default(now())
+  method        String   @default("cash")
+  notes         String   @default("")
+  /// Portion of this payment applied to pre-period opening balance (oldest debt)
+  openingAmount Float    @default(0)
+  createdById   String
+  createdBy     User     @relation(fields: [createdById], references: [id])
+
+  allocations PaymentAllocation[]
+
+  @@index([customerId])
+  @@index([date])
+}
+
+model PaymentAllocation {
+  id        String  @id @default(cuid())
+  paymentId String
+  payment   Payment @relation(fields: [paymentId], references: [id], onDelete: Cascade)
+  invoiceId String
+  invoice   Invoice @relation(fields: [invoiceId], references: [id])
+  amount    Float
+}
+
+model SalesReturn {
+  id             String   @id @default(cuid())
+  number         Int      @unique
+  invoiceId      String
+  invoice        Invoice  @relation(fields: [invoiceId], references: [id])
+  customerId     String
+  customer       Customer @relation(fields: [customerId], references: [id])
+  date           DateTime @default(now())
+  reason         String   @default("")
+  total          Float
+  creditAccount  Boolean  @default(true)
+  recordedAt     DateTime @default(now())
+  deliveryRefund Float    @default(0)
+
+  lines SalesReturnLine[]
+}
+
+model SalesReturnLine {
+  id            String      @id @default(cuid())
+  salesReturnId String
+  salesReturn   SalesReturn @relation(fields: [salesReturnId], references: [id], onDelete: Cascade)
+  invoiceLineId String
+  invoiceLine   InvoiceLine @relation(fields: [invoiceLineId], references: [id])
+  productId     String
+  product       Product     @relation(fields: [productId], references: [id])
+  batchId       String
+  batch         Batch       @relation(fields: [batchId], references: [id])
+  qty           Float
+  unitPrice     Float
+  unitCost      Float?
+  restocked     Boolean     @default(true)
+}
+
+model PurchaseReturn {
+  id         String   @id @default(cuid())
+  number     Int      @unique
+  purchaseId String
+  purchase   Purchase @relation(fields: [purchaseId], references: [id])
+  date       DateTime @default(now())
+  reason     String   @default("")
+
+  lines PurchaseReturnLine[]
+}
+
+model PurchaseReturnLine {
+  id               String         @id @default(cuid())
+  purchaseReturnId String
+  purchaseReturn   PurchaseReturn @relation(fields: [purchaseReturnId], references: [id], onDelete: Cascade)
+  productId        String
+  product          Product        @relation(fields: [productId], references: [id])
+  batchId          String
+  batch            Batch          @relation(fields: [batchId], references: [id])
+  qty              Float
+}
+
+model Expense {
+  id          String   @id @default(cuid())
+  type        String
+  category    String
+  amount      Float
+  date        DateTime @default(now())
+  notes       String   @default("")
+  createdById String
+  createdBy   User     @relation(fields: [createdById], references: [id])
+  sourceKey   String?  @unique
+
+  @@index([date])
+  @@index([type])
+}
+
+model Refund {
+  id          String   @id @default(cuid())
+  invoiceId   String
+  invoice     Invoice  @relation(fields: [invoiceId], references: [id])
+  amount      Float
+  date        DateTime @default(now())
+  createdById String
+  createdBy   User     @relation(fields: [createdById], references: [id])
+
+  @@index([invoiceId])
+  @@index([date])
+}
+
+model ReportArchive {
+  key       String   @id
+  filename  String
+  mimeType  String
+  content   Bytes?
+  data      Json?
+  createdAt DateTime @default(now())
+}
+
+model StockAdjustment {
+  id          String   @id @default(cuid())
+  batchId     String
+  batch       Batch    @relation(fields: [batchId], references: [id])
+  qtyDelta    Float
+  reason      String
+  createdById String
+  createdBy   User     @relation(fields: [createdById], references: [id])
+  createdAt   DateTime @default(now())
+}
+
+/// Standalone quotation / proforma invoice — completely separate from
+/// the main invoicing, inventory, and customer systems.
+model Quotation {
+  id             String   @id @default(cuid())
+  number         Int      @unique @default(autoincrement())
+  customerName   String
+  customerPhone  String   @default("")
+  customerCity   String   @default("")
+  date           DateTime @default(now())
+  subtotal       Float
+  discount       Float    @default(0)
+  deliveryCharge Float    @default(0)
+  total          Float
+  notes          String   @default("")
+  createdAt      DateTime @default(now())
+
+  lines QuotationLine[]
+
+  @@index([date])
+}
+
+model QuotationLine {
+  id          String    @id @default(cuid())
+  quotationId String
+  quotation   Quotation @relation(fields: [quotationId], references: [id], onDelete: Cascade)
+  name        String
+  qty         Float
+  unitPrice   Float
+  /// 0 means complimentary (unitPrice still shown on the PDF)
+  lineTotal   Float
+}
+
+/// Standalone courier parcel log — not linked to invoices or shop shipments.
+model ShipmentLog {
+  id               String                    @id @default(cuid())
+  number           Int?                      @unique @default(autoincrement())
+  deletedAt        DateTime?
+  legacyNumber     Int?
+  migrationKey     String?                   @unique
+  date             DateTime
+  recipientName    String
+  /// Destination city (from receipt / manual)
+  destination      String                    @default("")
+  courier          String
+  trackingNumber   String                    @default("")
+  /// Daewoo / Fastex 4-digit webtrack (handwritten on slip)
+  webtrackCode     String                    @default("")
+  /// cod | non_cod
+  type             String
+  codAmount        Float                     @default(0)
+  shippingCost     Float                     @default(0)
+  /// booked | in_transit | out_for_delivery | delivered | return_to_origin
+  deliveryStatus   String                    @default("in_transit")
+  /// n_a | pending | received
+  paymentStatus    String                    @default("n_a")
+  receivedAt       DateTime?
+  collectionEvents ShipmentCollectionEvent[]
+  notes            String                    @default("")
+  createdAt        DateTime                  @default(now())
+  updatedAt        DateTime                  @updatedAt
+
+  @@index([deletedAt, type, paymentStatus])
+  @@index([receivedAt])
+  @@index([date])
+  @@index([trackingNumber])
+  @@index([courier])
+  @@index([deliveryStatus])
+  @@index([recipientName])
+  @@index([number])
+}
+
+/// Append-only collection history; intentionally has no invoice/payment relation.
+model ShipmentCollectionEvent {
+  id            String      @id @default(cuid())
+  shipmentLogId String
+  shipmentLog   ShipmentLog @relation(fields: [shipmentLogId], references: [id], onDelete: Restrict)
+  fromStatus    String
+  toStatus      String
+  userId        String
+  createdAt     DateTime    @default(now())
+
+  @@index([shipmentLogId, createdAt])
+}

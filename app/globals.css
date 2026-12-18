@@ -1,0 +1,152 @@
+@import "tailwindcss";
+
+@theme {
+  --color-teal-50: #edf3fa;
+  --color-teal-100: #e0ecfa;
+  --color-teal-200: #bbd1eb;
+  --color-teal-300: #8eb3df;
+  --color-teal-400: #6691c4;
+  --color-teal-500: #4277b3;
+  --color-teal-600: #285789;
+  --color-teal-700: var(--brand);
+  --color-teal-800: var(--brand-dark);
+  --color-teal-900: #122d50;
+  --color-teal-950: #0b203a;
+  --color-emerald-50: #eef4fd;
+  --color-emerald-100: #dce9fa;
+  --color-emerald-200: #b9d1f2;
+  --color-emerald-300: #93b8e7;
+  --color-emerald-400: #6da1dd;
+  --color-emerald-500: #4d82c8;
+  --color-emerald-600: #3372bb;
+  --color-emerald-700: #255b9d;
+  --color-emerald-800: #224e83;
+  --color-emerald-900: #1e416d;
+  --color-emerald-950: #102849;
+}
+
+:root {
+  --background: #edf2fa;
+  --foreground: #152a46;
+  --brand: #275e9b;
+  --brand-dark: #163b65;
+  --brand-gradient: linear-gradient(120deg, var(--brand-dark), var(--brand));
+  --muted: #51647e;
+  --line: rgb(22 59 101 / 14%);
+  --paper: #ffffff;
+}
+
+.brand-panel {
+  background: var(--brand-gradient);
+  color: white;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-brand: var(--brand);
+  --font-sans: var(--font-workspace-sans);
+  --font-mono: ui-monospace, monospace;
+}
+
+html,
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-workspace-sans), ui-sans-serif, system-ui, sans-serif;
+}
+
+button,
+input,
+select,
+textarea {
+  min-height: 44px;
+}
+
+/* One consistent chevron instead of each browser's native select arrow. */
+select {
+  -webkit-appearance: none;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23163b65' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") !important;
+  background-repeat: no-repeat !important;
+  background-position: right 0.75rem center !important;
+  background-size: 15px 15px !important;
+  padding-right: 2.25rem !important;
+}
+select::-ms-expand {
+  display: none;
+}
+
+.list-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  border-radius: 1rem;
+  background: var(--paper);
+  padding: 1rem 1.1rem;
+  outline: 1px solid var(--line);
+}
+
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 0;
+  }
+  .no-print {
+    display: none !important;
+  }
+  html,
+  body {
+    background: white !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+  .print-stage {
+    display: flex !important;
+    justify-content: center !important;
+    width: 210mm !important;
+    margin: 0 auto !important;
+    background: white !important;
+  }
+  .invoice-sheet {
+    box-shadow: none !important;
+    width: 210mm !important;
+    max-width: 210mm !important;
+    min-height: 297mm !important;
+    height: auto !important;
+    margin: 0 auto !important;
+    display: flex !important;
+    flex-direction: column !important;
+  }
+}
+
+.tabular-nums,
+td,
+th {
+  font-variant-numeric: tabular-nums;
+}
+
+input[type="number"]:not(.with-spinners)::-webkit-inner-spin-button,
+input[type="number"]:not(.with-spinners)::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+input[type="number"]:not(.with-spinners) {
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+
+input[type="number"].with-spinners {
+  -moz-appearance: number-input;
+  appearance: auto;
+}
+
+input[type="number"].with-spinners::-webkit-inner-spin-button,
+input[type="number"].with-spinners::-webkit-outer-spin-button {
+  -webkit-appearance: auto;
+  opacity: 1;
+  height: 1.5em;
+  margin: 0;
+}

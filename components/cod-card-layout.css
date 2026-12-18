@@ -1,0 +1,95 @@
+.smartflo-cod .cod-card-layout{--bg:#eef1e8;--surface:#fff;--surface2:#e7eef8;--ink:#1c3b61;--muted:#637166;--line:#d3dff0;--primary:#3569a7;--primary-soft:#e7effb;--success:#087a57;--success-soft:#e6f7f0;--amber:#885307;--amber-soft:#fff4d9;--red:#bc304d;--red-soft:#ffedf0;--violet:#6846c9;--shadow:0 3px 14px #1a315808;--green:var(--primary);--lime:#baf06c;--cream:var(--bg);--text:var(--ink);--card:var(--surface);--forest:#153f25;--accent-ink:#d9ecce;--shadow:0 4px 20px #193e2608;font:16px/1.5 "Smartflo Inter",system-ui,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}.smartflo-cod .cod-card-layout button{font:inherit;color:inherit}.smartflo-cod .cod-card-layout button{-webkit-tap-highlight-color:transparent}.smartflo-cod .cod-card-layout button{cursor:pointer}.smartflo-cod .cod-card-layout button{border:0;background:none}.smartflo-cod .cod-card-layout small{font-size:14px}.smartflo-cod .cod-card-layout button:disabled{cursor:default;opacity:.55}.smartflo-cod .cod-card-layout button{outline-offset:4px}.smartflo-cod .cod-card-layout button:focus-visible{outline:3px solid var(--primary)}.smartflo-cod .cod-card-layout .button{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:48px;padding:11px 18px;border-radius:12px;font-weight:650;font-size:15px;transition:background .15s,transform .15s;white-space:normal}.smartflo-cod .cod-card-layout .button:hover:not(:disabled){transform:translateY(-1px)}.smartflo-cod .cod-card-layout .secondary{background:var(--surface);border:1px solid var(--line);color:var(--ink)}.smartflo-cod .cod-card-layout .secondary:hover{background:var(--surface2)}.smartflo-cod .cod-card-layout .panel{background:var(--surface);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);min-width:0;padding:24px}.smartflo-cod .cod-card-layout .panel-heading{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:22px}.smartflo-cod .cod-card-layout .panel-heading h2{display:flex;align-items:center;gap:9px}.smartflo-cod .cod-card-layout .panel-heading small{display:block;color:var(--muted);margin-top:6px}.smartflo-cod .cod-card-layout .courier-dot{width:8px;height:8px;border-radius:50%;background:var(--courier);display:inline-block;flex-shrink:0}.smartflo-cod .cod-card-layout .courier-dot{margin-right:8px}.smartflo-cod .cod-card-layout .status-pill{font-size:14px;font-weight:650;display:inline-flex;align-items:center;gap:6px;border-radius:8px;min-height:30px;padding:5px 9px;background:var(--surface2);color:var(--muted);white-space:nowrap}.smartflo-cod .cod-card-layout .status-pill.booked,.smartflo-cod .cod-card-layout .status-pill.in_transit{background:var(--primary-soft);color:var(--primary)}.smartflo-cod .cod-card-layout .status-pill.out_for_delivery{background:var(--amber-soft);color:var(--amber)}.smartflo-cod .cod-card-layout .status-pill.delivered{background:var(--success-soft);color:var(--success)}.smartflo-cod .cod-card-layout .status-pill.cancelled,.smartflo-cod .cod-card-layout .status-pill.returned,.smartflo-cod .cod-card-layout .status-pill.returning{background:var(--red-soft);color:var(--red)}.smartflo-cod .cod-card-layout .panel.selected{border-color:var(--primary);background:var(--primary-soft)}.smartflo-cod .cod-card-layout .data-panel{padding:22px 24px;overflow:hidden}.smartflo-cod .cod-card-layout .table-scroll{overflow:auto;width:100%;overscroll-behavior-x:contain}.smartflo-cod .cod-card-layout table{width:100%;border-collapse:collapse;text-align:left}.smartflo-cod .cod-card-layout table,.smartflo-cod .cod-card-layout th{font-size:14px}.smartflo-cod .cod-card-layout th{letter-spacing:.025em;color:var(--muted);background:var(--bg);font-weight:650;padding:14px 12px;white-space:nowrap}.smartflo-cod .cod-card-layout td{padding:16px 12px;border-bottom:1px solid var(--line);vertical-align:middle;max-width:400px}.smartflo-cod .cod-card-layout td small{display:block;color:var(--muted);font-size:14px;font-weight:400;margin-top:5px}.smartflo-cod .cod-card-layout .numeric{text-align:right;font-feature-settings:"tnum";font-variant-numeric:tabular-nums;white-space:nowrap}.smartflo-cod .cod-card-layout .table-link{padding:0;text-align:left;font-weight:650;color:var(--ink);font-size:15px;line-height:1.4;min-height:48px;display:inline-flex;flex-direction:column;justify-content:center;overflow-wrap:anywhere}.smartflo-cod .cod-card-layout .table-link:hover{color:var(--primary)}.smartflo-cod .cod-card-layout .row-actions{display:flex;align-items:center;justify-content:flex-end;gap:8px}.smartflo-cod .cod-card-layout .row-actions .button{font-size:14px;min-height:48px;padding:9px 12px}@media (max-width:600px){.smartflo-cod .cod-card-layout .panel{padding:20px;border-radius:16px}.smartflo-cod .cod-card-layout .panel-heading{margin-bottom:18px;gap:10px}.smartflo-cod .cod-card-layout .panel-heading h2{font-size:19px}.smartflo-cod .cod-card-layout .panel-heading .text-button{font-size:14px}.smartflo-cod .cod-card-layout .data-panel{padding:18px 14px}.smartflo-cod .cod-card-layout .status-pill{font-size:11px;padding:5px 7px}.smartflo-cod .cod-card-layout .responsive-table,.smartflo-cod .cod-card-layout .responsive-table tbody,.smartflo-cod .cod-card-layout .responsive-table td,.smartflo-cod .cod-card-layout .responsive-table tr{display:block;width:100%;max-width:none}.smartflo-cod .cod-card-layout .responsive-table thead{display:none}.smartflo-cod .cod-card-layout .responsive-table tbody tr{position:relative;padding:18px 4px;border-bottom:1px solid var(--line)}.smartflo-cod .cod-card-layout .responsive-table tbody tr:last-child{border:0}.smartflo-cod .cod-card-layout .responsive-table td{border:0;padding:5px 0;text-align:left;white-space:normal}.smartflo-cod .cod-card-layout .responsive-table td.numeric{display:flex;justify-content:space-between;gap:15px;font-feature-settings:"tnum";font-variant-numeric:tabular-nums}.smartflo-cod .cod-card-layout .responsive-table td[data-label]:not(:first-child):before{content:attr(data-label);color:var(--muted);font-weight:400;font-size:14px;margin-right:15px}.smartflo-cod .cod-card-layout .responsive-table .table-link{font-size:17px;width:100%}.smartflo-cod .cod-card-layout .responsive-table td.amount-cell{font-size:21px;font-weight:700;overflow-wrap:anywhere;align-items:baseline}.smartflo-cod .cod-card-layout .responsive-table .row-actions{margin-top:10px;display:flex}.smartflo-cod .cod-card-layout .responsive-table .row-actions .button{width:100%;min-height:48px;font-size:15px}.smartflo-cod .cod-card-layout .responsive-table .selection-cell{position:absolute;top:25px;right:4px;width:auto}.smartflo-cod .cod-card-layout .responsive-table .selection-cell+td .table-link{padding-right:36px}}@media print{.smartflo-cod .cod-card-layout .panel{box-shadow:none;border:0;border-radius:0;padding:0;margin:15px 0}.smartflo-cod .cod-card-layout .panel,.smartflo-cod .cod-card-layout .table-scroll{overflow:visible}}@media (max-width:600px){.smartflo-cod .cod-card-layout .responsive-table .amount-cell{display:block!important}.smartflo-cod .cod-card-layout .responsive-table .amount-cell:before{display:block;margin-bottom:5px}.smartflo-cod .cod-card-layout .responsive-table .amount-cell small{font-size:14px;font-weight:400}}.smartflo-cod .cod-card-layout .button,.smartflo-cod .cod-card-layout .row-actions .button{font-size:16px}.smartflo-cod .cod-card-layout button.status-pill{min-height:48px}.smartflo-cod .cod-card-layout .button{border-radius:14px;min-width:0;max-width:100%;line-height:1.35;text-align:center}.smartflo-cod .cod-card-layout .button svg,.smartflo-cod .cod-card-layout .panel-heading svg,.smartflo-cod .cod-card-layout .row-actions svg{flex-shrink:0}.smartflo-cod .cod-card-layout .panel-heading{flex-wrap:wrap}.smartflo-cod .cod-card-layout .panel-heading>h2{min-width:0}.smartflo-cod .cod-card-layout .data-panel{border-radius:20px}@media(max-width:640px){.smartflo-cod .cod-card-layout .data-panel{padding:14px 0;background:transparent;box-shadow:none;border:0}.smartflo-cod .cod-card-layout .data-panel .list-caption{padding:0 2px;margin-bottom:14px;flex-wrap:wrap}}@media(max-width:767px){.smartflo-cod .cod-card-layout .cod-records tbody{padding:0 12px 12px}.smartflo-cod .cod-card-layout .cod-records tbody tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 12px;border:1px solid var(--line);border-radius:16px;background:color-mix(in srgb,var(--primary) 5%,var(--surface));margin:12px 0 0;padding:16px;position:relative}.smartflo-cod .cod-card-layout .cod-records td{padding:0;border:0;min-width:0;display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:15px}.smartflo-cod .cod-card-layout .cod-records td[data-label=Receiver]{grid-column:1/-1;padding-right:0}.smartflo-cod .cod-card-layout .cod-records .selection-cell+td{padding-right:28px}.smartflo-cod .cod-card-layout .cod-records td[data-label=Courier]:before,.smartflo-cod .cod-card-layout .cod-records td[data-label=Delivery]:before{display:none}.smartflo-cod .cod-card-layout .cod-records .table-link{width:100%;font-size:17px;line-height:1.4}.smartflo-cod .cod-card-layout .cod-records .table-link small{font-size:14px;white-space:normal}.smartflo-cod .cod-card-layout .cod-records td.amount-cell{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center;font-size:21px;line-height:1.4;margin-top:6px;overflow-wrap:anywhere}.smartflo-cod .cod-card-layout .cod-records td.amount-cell:before{flex:none;font-size:14px;margin:0}.smartflo-cod .cod-card-layout .cod-records td.amount-cell small{width:100%;font-size:13px;text-align:right}.smartflo-cod .cod-card-layout .cod-records .selection-cell{right:16px;left:auto;top:17px;width:22px}.smartflo-cod .cod-card-layout .cod-records .selection-cell input{width:20px;height:20px}.smartflo-cod .cod-card-layout .cod-records .selection-cell+td .table-link{padding-left:0}.smartflo-cod .cod-card-layout .cod-records td.row-actions{grid-column:1/-1;margin-top:6px}.smartflo-cod .cod-card-layout .cod-records td.row-actions .button{width:100%;min-height:48px}}.smartflo-cod .cod-card-layout .button.danger{background:#fff0ee;color:#a32b24;border:1px solid #eeb9b3}.smartflo-cod .cod-card-layout .status-pill.return_to_origin{background:var(--red-soft);color:var(--red)}.smartflo-cod .cod-card-layout .cod-collection-control{display:contents}.smartflo-cod .cod-card-layout input{font:inherit;color:inherit}.smartflo-cod .cod-card-layout input{-webkit-tap-highlight-color:transparent}.smartflo-cod .cod-card-layout input{outline-offset:4px}.smartflo-cod .cod-card-layout input:focus{outline:2px solid var(--primary);border-color:var(--primary)}.smartflo-cod .cod-card-layout input{width:100%;min-height:48px;border:1px solid var(--line);border-radius:11px;background:var(--surface);padding:11px 13px;font-size:16px}.smartflo-cod .cod-card-layout input[type=checkbox]{width:20px;height:20px;min-height:20px;margin:0;accent-color:var(--primary);cursor:pointer}.smartflo-cod .cod-card-layout .primary{background:var(--primary);color:#fff;border:1px solid var(--primary);box-shadow:0 3px 10px #2f7d3d20}.smartflo-cod .cod-card-layout .text-button{display:inline-flex;align-items:center;justify-content:center;gap:7px;color:var(--primary);font-size:14px;font-weight:650;min-height:48px;padding:7px 4px}.smartflo-cod .cod-card-layout .selection-bar{background:var(--primary-soft);border:1px solid var(--line);border-radius:14px;padding:12px 16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:16px}.smartflo-cod .cod-card-layout .selection-bar b{margin-right:auto;overflow-wrap:anywhere}.smartflo-cod .cod-card-layout .error{font-size:14px;padding:14px 16px;line-height:1.5;border-radius:11px;margin:14px 0;overflow-wrap:anywhere}.smartflo-cod .cod-card-layout .error{background:var(--red-soft);color:var(--red)}.smartflo-cod .cod-card-layout .error-text{color:var(--red)}@media (max-width:600px){.smartflo-cod .cod-card-layout .selection-bar{position:sticky;top:0;z-index:10;padding:12px}.smartflo-cod .cod-card-layout .selection-bar b{width:100%;font-size:14px}.smartflo-cod .cod-card-layout .selection-bar .button{font-size:14px;padding:9px 12px;flex:1 1}}@media (max-width:600px){.smartflo-cod .cod-card-layout .selection-bar .button{font-size:14px}}.smartflo-cod .cod-card-layout .text-button svg{flex-shrink:0}.smartflo-cod .cod-card-layout .primary{box-shadow:0 4px 12px #153f2515}.smartflo-cod .cod-card-layout .text-button{flex-wrap:wrap;min-width:0;white-space:normal}
+
+
+.smartflo-cod .cod-card-layout .cod-records tbody tr {
+  box-shadow: inset 4px 0 0 var(--courier);
+}
+@media (max-width: 767px) {
+  .smartflo-cod .cod-card-layout .data-panel { padding-left: 0; padding-right: 0; }
+  .smartflo-cod .cod-card-layout .cod-records tbody { padding-left: 0; padding-right: 0; }
+}
+
+/* Keep the card structure, with stronger contrast and Smartflo's collection action. */
+.smartflo-cod .cod-card-layout .cod-records .row-actions .button {
+  background: var(--brand-gradient);
+  border-color: #275e9b;
+  color: #fff;
+  box-shadow: 0 5px 12px -6px #0f314670;
+}
+.smartflo-cod .cod-card-layout .cod-records .row-actions .button:hover:not(:disabled) {
+  background: linear-gradient(120deg, #185d4e, #087b65);
+}
+@media (max-width: 767px) {
+  .smartflo-cod .cod-card-layout .cod-records tbody tr {
+    background: #fff;
+    border-color: color-mix(in srgb, var(--courier) 25%, #d3dff0);
+    box-shadow: inset 5px 0 0 var(--courier), 0 5px 16px -10px #183c2e45;
+  }
+  .smartflo-cod .cod-card-layout .cod-records td[data-label="Receiver"]::before { display: none; }
+  .smartflo-cod .cod-card-layout .cod-records .receiver-name {
+    color: #163c31;
+    font-size: 18px;
+    font-weight: 750;
+    line-height: 1.35;
+  }
+  .smartflo-cod .cod-card-layout .cod-records td[data-label="Courier"] {
+    justify-self: start;
+    width: fit-content;
+    max-width: 100%;
+    gap: 7px;
+    padding: 5px 9px;
+    border-radius: 8px;
+    background: color-mix(in srgb, var(--courier) 9%, white);
+    color: color-mix(in srgb, var(--courier) 65%, #172520);
+    font-size: 14px;
+    font-weight: 650;
+  }
+  .smartflo-cod .cod-card-layout .cod-records .courier-dot { margin-right: 0; }
+  .smartflo-cod .cod-card-layout .cod-records .status-pill { font-size: 13px; }
+  .smartflo-cod .cod-card-layout .cod-records td.amount-cell {
+    color: #1a4a7b;
+    font-size: 25px;
+    font-weight: 750;
+    letter-spacing: -.025em;
+  }
+  .smartflo-cod .cod-card-layout .cod-records td.amount-cell::before {
+    color: #566a61;
+    font-size: 13px;
+    letter-spacing: 0;
+  }
+}
+
+/* COD amount and notes on mobile cards. */
+@media (max-width: 767px) {
+  .smartflo-cod .cod-card-layout .cod-records td.amount-cell {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: end;
+    color: #1a4a7b;
+    font-variant-numeric: tabular-nums;
+  }
+  .smartflo-cod .cod-card-layout .cod-records td.amount-cell::before { grid-column: 1 / -1; }
+  .smartflo-cod .cod-card-layout .cod-records .cod-amount-primary {
+    font-size: 27px;
+    font-weight: 750;
+    letter-spacing: -.035em;
+    line-height: 1.15;
+  }
+  .smartflo-cod .cod-card-layout .cod-records .amount-note {
+    grid-column: 1 / -1;
+    text-align: left;
+  }
+  .smartflo-cod .cod-card-layout .cod-records .cod-amount-secondary {
+    grid-column: 1 / -1;
+    justify-content: flex-start;
+    margin-top: 3px;
+  }
+  .smartflo-cod .cod-card-layout .cod-records .cod-amount-secondary strong {
+    font-size: 20px;
+  }
+  .smartflo-cod .cod-card-layout .cod-records td.amount-cell .cod-amount-secondary small {
+    width: auto;
+    text-align: left;
+    font-size: 11px;
+  }
+}
