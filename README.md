@@ -61,6 +61,12 @@ The owner command runs only on a database with no users. Remove the three owner 
 
 Run `npm run dev`, open [localhost:3000](http://localhost:3000) and sign in. Start by adding a product under **Stock**, then receive a batch under **Purchases / stock in**.
 
+### Sign in with Google (optional)
+
+Password sign-in works by default. To enable Google, create a [web client ID](https://developers.google.com/identity/gsi/web/guides/get-google-api-clientid) and add `http://localhost:3000` to its authorized JavaScript origins. For a hosted instance, add its exact HTTPS origin too. Set `GOOGLE_CLIENT_ID` in the server environment and restart the app. No Google client secret is needed.
+
+Each installation serves one business. An owner adds staff in **Settings**. The first Google sign-in links a verified Gmail or Google Workspace address to an existing active account. Later sign-ins must match the same Google identity. Visitors can’t create accounts by signing in. Existing installations need the new nullable `User.googleSubject` column and its unique index before upgrading.
+
 ### Optional receipt scanner
 
 For local scanning, set `GEMINI_API_KEY` in `.env.local` and restart the server. Scanning sends the uploaded image to Google Gemini. Use the [fictional receipt](scripts/fixtures/fictional-tcs-receipt.jpg) for a walkthrough. The key stays on the server.

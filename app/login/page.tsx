@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { GoogleSignIn } from "./google-sign-in";
 import { LoginForm } from "./login-form";
 
 export default async function LoginPage({
@@ -15,6 +16,9 @@ export default async function LoginPage({
         <p className="mt-2 text-sm text-[var(--muted)]">Sign in to your workspace</p>
       </header>
       <LoginForm next={next ?? "/"} />
+      {process.env.GOOGLE_CLIENT_ID && (
+        <GoogleSignIn clientId={process.env.GOOGLE_CLIENT_ID} next={next ?? "/"} />
+      )}
     </main>
   );
 }
