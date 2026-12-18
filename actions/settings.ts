@@ -36,8 +36,8 @@ export async function createUser(formData: FormData) {
     .toLowerCase();
   const password = String(formData.get("password") ?? "");
   const role = String(formData.get("role") ?? "staff") === "owner" ? "owner" : "staff";
-  if (!name || !email || password.length < 4) {
-    return { error: "Name, email, and password (4+ characters) are required" };
+  if (!name || !email || password.length < 12 || Buffer.byteLength(password, "utf8") > 72) {
+    return { error: "Enter a name, email and password of at least 12 characters (up to 72 bytes)." };
   }
   const exists = await prisma.user.findUnique({ where: { email } });
   if (exists) return { error: "That email is already used" };

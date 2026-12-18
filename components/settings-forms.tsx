@@ -83,7 +83,7 @@ export function SettingsForms({
           <h3 className="font-medium">Add user</h3>
           <input className={fieldClass} name="name" placeholder="Name" required />
           <input className={fieldClass} name="email" type="email" placeholder="Email" required />
-          <input className={fieldClass} name="password" type="password" placeholder="Password" required />
+          <input className={fieldClass} name="password" type="password" minLength={12} placeholder="Password (12+ characters)" required />
           <select className={fieldClass} name="role" defaultValue="staff">
             <option value="staff">Staff</option>
             <option value="owner">Owner</option>
