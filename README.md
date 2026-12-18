@@ -1,8 +1,8 @@
 # SmartFlo
 
-A mobile-first app for businesses that sell from stock and ship orders by courier. It covers purchases, invoicing, returns, customer balances, parcel tracking and cash-on-delivery (COD) collections.
+SmartFlo helps a small business keep track of what it buys, what it sells and what it’s still owed. The owner and staff use the same records on their phones or computers.
 
-I built the original system for a business in Pakistan. SmartFlo is the standalone portfolio version. It starts with an empty PostgreSQL database and has no connection to the client's records.
+I built the original system for a business in Pakistan. When a customer calls about an order, the person answering can open the invoice, see what was sold and check how much has been paid. If they record a payment during the call, the customer’s balance and the dashboard both reflect it.
 
 <p align="center">
   <a href="docs/screenshots/dashboard.png"><img src="docs/screenshots/dashboard.png" width="31%" align="top" alt="Dashboard with sales, payment and stock cards. Amounts are hidden."></a>
@@ -10,32 +10,34 @@ I built the original system for a business in Pakistan. SmartFlo is the standalo
   <a href="docs/screenshots/receipt.png"><img src="docs/screenshots/receipt.png" width="31%" align="top" alt="Parcel entry with options to take a photo, upload a slip or enter details manually"></a>
 </p>
 
-## Why delivery and payment are separate
+## How the pieces fit together
 
-A courier can deliver an order on Monday and pay the business on Friday. If marking a parcel delivered also cleared its balance, the owner would lose sight of the money still due.
+Say a shop receives two batches of the same product at different prices. A customer buys a few units, pays part of the bill and takes the rest on credit.
 
-SmartFlo keeps both statuses. A delivered parcel stays in pending COD until someone records the payout. The app keeps the original amount, shows an estimate after the deduction and records who changed the collection status. Returned parcels drop out of the pending total.
+1. **Receiving stock** — Staff record the supplier, quantity, cost and expiry date for each batch. The owner can see how much stock is on hand and what it cost.
+2. **Making the sale** — Staff select the customer and products, apply any discount and share a PDF invoice. SmartFlo takes units from the batch that expires first and keeps the cost of those units with the sale.
+3. **Collecting the balance** — The unpaid amount appears in pending payments. When the customer pays, staff can put the money toward that invoice or their overall balance.
+4. **Handling a return** — If the customer brings an item back, staff can trace it to the original batch. The return accounts for the discount on the sale, so the customer gets the right credit.
+5. **Reviewing the month** — The owner can compare sales with the cost of the goods sold, check expenses and see the profit for the period. They can also see which customers still owe money.
 
-The [collection rules](lib/cod-collections.ts) and [tests](tests/operations.test.ts) cover that distinction.
+## What else can the team do?
 
-## A quick tour
-
-| Task | What happens |
+| Area | Everyday tasks |
 | --- | --- |
-| Receive stock | Record batch quantities, cost and expiry. A sale uses the earliest-expiring eligible batch first. |
-| Invoice a customer | Create and share a PDF, record a partial payment and see the outstanding balance. |
-| Handle a return | Match returned units to their original batches and account for the invoice discount. |
-| Dispatch parcels | Upload up to five courier slips, review the extracted fields and save each parcel. Manual entry also works. |
-| Track shipments | Open the courier's tracking page from a saved parcel. Some couriers require pasting the tracking number. |
-| Review the business | Check stock value, customer balances, sales, expenses and profit by period. |
+| Inventory and suppliers | Find a product, check approaching expiry dates, review purchases and record stock sent back to a supplier. |
+| Customers | Look up a customer’s history, find inactive customers and follow up on unpaid invoices. |
+| Expenses and reports | Record operating costs, review monthly figures and compare results across the year. |
+| Delivery | Enter a parcel manually or scan up to five courier slips. Check the details before saving and open the courier’s tracking page from the parcel. |
+| Cash on delivery | Track what the courier still owes the shop after delivery. Mark the payout when it arrives. |
+| Team access | The owner can add staff accounts and manage sign-in access from Settings. |
 
-## Implementation
+## About this version
 
-The UI uses Next.js App Router, React, TypeScript and Tailwind CSS. Server actions and route handlers use Prisma with PostgreSQL.
+This repository contains a standalone version of the app. It starts with an empty database. The screenshots hide business figures. No client records or shared login are included.
 
-- [Stock allocation](lib/fefo.ts) checks available quantity again when deducting stock to catch concurrent sales.
-- [Return accounting](lib/return-accounting.ts) calculates the net invoice total without overwriting the original sale.
-- [Receipt scanning](app/api/shipment-log/scan/route.ts) runs on the server. The user reviews the result before saving a parcel.
+I built the interface with **Next.js, React, TypeScript and Tailwind CSS**. Server actions and API routes use **Prisma** to read and write **PostgreSQL**.
+
+If you’re reading the code, start with [how a sale uses stock](lib/fefo.ts), [how a payment is applied](actions/payments.ts) and [how a return changes the balance](lib/return-accounting.ts). The [business rule tests](tests/operations.test.ts) cover examples of the calculations.
 
 ## Run locally
 
