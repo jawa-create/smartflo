@@ -4,6 +4,8 @@ SmartFlo helps a small business keep track of what it buys, what it sells and wh
 
 I built the original system for a business in Pakistan. When a customer calls about an order, the person answering can open the invoice, see what was sold and check how much has been paid. If they record a payment during the call, the customer’s balance and the dashboard both reflect it.
 
+[How SmartFlo evolved](docs/project-history.md) · [Browse 45 reconstructed changes](https://github.com/jawa-create/smartflo/commits/codex/smartflo-history/)
+
 <p align="center">
   <a href="docs/screenshots/dashboard.png"><img src="docs/screenshots/dashboard.png" width="31%" align="top" alt="Dashboard with sales, payment and stock cards. Amounts are hidden."></a>
   <a href="docs/screenshots/workspace.png"><img src="docs/screenshots/workspace.png" width="31%" align="top" alt="Workspace navigation for invoices, purchases, shipments and reports"></a>
