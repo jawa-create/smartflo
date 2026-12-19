@@ -1,0 +1,59 @@
+.launch-splash {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  overflow: hidden;
+  isolation: isolate;
+  background: #0a2435;
+  animation: smartflo-launch-away var(--launch-exit-duration, 220ms) ease-out var(--launch-exit-delay, 1400ms) forwards;
+  contain: layout paint;
+}
+.launch-splash__content {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: min(76vw, 480px);
+  transform: translate(-50%, -50%);
+}
+.launch-splash__brand { position: relative; aspect-ratio: 2132 / 738; }
+.launch-splash__piece, .launch-splash__ribbon { position: absolute; inset: 0; }
+.launch-splash__piece { overflow: hidden; }
+.launch-splash__ribbon {
+  animation: smartflo-letter-down 520ms cubic-bezier(.65, 0, .35, 1) both;
+  will-change: clip-path, opacity;
+}
+.launch-splash__ribbon--bottom { animation-name: smartflo-letter-up; }
+.launch-splash__brand img { display: block; width: 100%; height: 100%; user-select: none; }
+.launch-splash__dismiss {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  cursor: pointer;
+}
+.launch-splash__dismiss:focus-visible { outline: 1px solid #b2cd8b60; outline-offset: -12px; }
+@keyframes smartflo-letter-down {
+  from { clip-path: inset(0 0 100% 0); opacity: 0; }
+  to { clip-path: inset(0); opacity: 1; }
+}
+@keyframes smartflo-letter-up {
+  from { clip-path: inset(100% 0 0 0); opacity: 0; }
+  to { clip-path: inset(0); opacity: 1; }
+}
+@keyframes smartflo-launch-away {
+  from { opacity: 1; visibility: visible; }
+  to { opacity: 0; visibility: hidden; pointer-events: none; }
+}
+@media (max-height: 460px) { .launch-splash__content { width: min(60vw, 350px); } }
+@media (prefers-reduced-motion: reduce) {
+  .launch-splash { animation-duration: 120ms; animation-delay: 0ms; }
+  .launch-splash__ribbon { animation: none; clip-path: inset(0); opacity: 1; }
+}
+@media print { .launch-splash { display: none; } }
+/* The native APK plays the same reveal itself, so the web copy stays hidden there. */
+html[data-smartflo-native] .launch-splash { display: none; animation: none; }

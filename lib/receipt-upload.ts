@@ -1,0 +1,4 @@
+export const RECEIPT_BATCH_LIMIT = 5;
+export const RECEIPT_UPLOAD_MAX_BYTES = 4 * 1024 * 1024;
+export const RECEIPT_CLIENT_TIMEOUT_MS = 75_000;
+export const RECEIPT_MODEL_TIMEOUT_MS = 45_000;

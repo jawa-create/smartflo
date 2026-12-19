@@ -1,0 +1,51 @@
+{
+  "background": "#0a2435",
+  "revealMs": 1240,
+  "holdMs": 160,
+  "fadeMs": 220,
+  "letterMs": 520,
+  "segments": [
+    {
+      "from": 0,
+      "to": 0.13,
+      "delayMs": 0,
+      "fromBottom": false
+    },
+    {
+      "from": 0.13,
+      "to": 0.25,
+      "delayMs": 120,
+      "fromBottom": true
+    },
+    {
+      "from": 0.25,
+      "to": 0.44,
+      "delayMs": 240,
+      "fromBottom": false
+    },
+    {
+      "from": 0.44,
+      "to": 0.56,
+      "delayMs": 360,
+      "fromBottom": true
+    },
+    {
+      "from": 0.56,
+      "to": 0.73,
+      "delayMs": 480,
+      "fromBottom": true
+    },
+    {
+      "from": 0.73,
+      "to": 0.83,
+      "delayMs": 600,
+      "fromBottom": false
+    },
+    {
+      "from": 0.83,
+      "to": 1,
+      "delayMs": 720,
+      "fromBottom": true
+    }
+  ]
+}

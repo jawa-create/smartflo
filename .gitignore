@@ -1,0 +1,78 @@
+# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+
+# dependencies
+/node_modules
+/.pnp
+.pnp.*
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/versions
+
+# testing
+/coverage
+
+# next.js
+/.next/
+/out/
+
+# production
+/build
+
+# misc
+.DS_Store
+*.pem
+
+# debug
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# env files (can opt-in for committing if needed)
+.env*
+!.env.example
+
+# sqlite
+/prisma/dev.db
+/prisma/dev.db-journal
+/prisma/*.db
+/prisma/*.db-journal
+
+# vercel
+.vercel
+
+# typescript
+*.tsbuildinfo
+next-env.d.ts
+
+# Android build outputs and private signing material
+/android/.gradle/
+/android/.kotlin/
+/android/**/build/
+/android/local.properties
+/android/keystore.properties
+*.jks
+*.keystore
+/android-release/*.apk
+/artifacts/android/*.apk
+
+# Media and local promo assets
+artifacts/
+promo/
+
+# Local credentials, exports and backups
+.npmrc
+*.key
+*.p12
+*.pfx
+*.sqlite*
+*.db
+*.dump
+*.sql.gz
+*.bak
+/backups/
+/exports/
+/uploads/
+/receipts/
