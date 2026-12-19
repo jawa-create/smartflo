@@ -1,6 +1,8 @@
 # How SmartFlo evolved
 
-I built the original system for a small business in Pakistan. SmartFlo is the version I can share publicly. I started this repository from a clean copy to keep the business's records and configuration private. You can browse [the 45 reconstructed changes](https://github.com/jawa-create/smartflo/commits/codex/smartflo-history/) in a separate branch. I kept the original author dates and rewrote the messages to describe the code included here. The starting point includes later work, so the individual snapshots are for reading the diffs.
+I built the original system for a small business in Pakistan. I started SmartFlo from a clean copy to keep the business's records and settings private.
+
+The history on `main` includes [45 reconstructed changes](https://github.com/jawa-create/smartflo/commits/codex/smartflo-history/). I kept the original author dates and rewrote the commit messages to explain each change. The starting snapshot already includes some later work, so the diffs are the best way to follow how each feature evolved.
 
 ## August 2026 · Stock and invoicing
 
